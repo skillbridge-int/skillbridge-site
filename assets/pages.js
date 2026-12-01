@@ -19,7 +19,8 @@
       cls.forEach(function (k) {
         var full = k.seats_left === 0;
         var bits = [];
-        if (k.start_date) bits.push(t('starts') + ' ' + S.dateText(k.start_date));
+        if (k.started) bits.push(t('in_progress'));
+        else if (k.start_date) bits.push(t('starts') + ' ' + S.dateText(k.start_date));
         if (k.schedule_note) bits.push(k.schedule_note);
         bits.push(t('taught_by') + ' ' + S.pick(k, 'teacher'));
         bits.push(full ? t('full') : (k.seats_left != null ? k.seats_left + ' ' + t('seats_left') : ''));
@@ -27,12 +28,12 @@
       });
       var modal = el('div', { class: 'modal', role: 'dialog', 'aria-modal': 'true', onclick: function (e) { if (e.target === modal) close(); } },
         el('div', { class: 'sheet' },
-          el('h2', { text: S.pick(c, 'title') }), el('p', { class: 'meta', text: S.money(c.price) }),
+          el('h2', { text: S.pick(c, 'title') }), el('p', { class: 'meta', text: S.money(c.price, c.price_currency) }),
           el('h3', { text: t('choose_class'), style: 'margin-top:14px' }), list,
           el('div', { class: 'row' },
             el('button', { type: 'button', class: 'btn line', onclick: function () { close(); }, text: '×' }),
             el('button', { type: 'button', class: 'btn', onclick: function () {
-              S.cart.add({ type: 'course', id: c.id, class_id: chosen || null, qty: 1, title: S.pick(c, 'title'), class_name: chosen ? (cls.filter(function (k) { return k.id === chosen; })[0] || {}).name : '', price: c.price });
+              S.cart.add({ type: 'course', id: c.id, class_id: chosen || null, qty: 1, title: S.pick(c, 'title'), currency: c.price_currency || 'LYD', class_name: chosen ? (cls.filter(function (k) { return k.id === chosen; })[0] || {}).name : '', price: c.price });
               location.href = 'checkout.html';
             }, text: t('add_cart') }))));
       function close() { modal.remove(); document.removeEventListener('keydown', esc); }
@@ -47,7 +48,13 @@
     S.get('public_courses', 'select=*&order=title_en.asc' + (limit ? '&limit=' + limit : '')).then(function (rows) {
       S.clear(target);
       if (!rows.length) return target.appendChild(empty('empty_courses'));
-      target.appendChild(el('ul', { class: 'clist' }, rows.map(function (c) { return S.courseRow(c, openEnroll); })));
+      if (limit) return target.appendChild(el('ul', { class: 'clist' }, rows.map(function (c) { return S.courseRow(c, openEnroll); })));
+      ['local', 'foreign'].forEach(function (g) {
+        var part = rows.filter(function (c) { return (c.teacher_type || 'local') === g; });
+        if (!part.length) return;
+        target.appendChild(el('h2', { class: 'grp', text: t('grp_' + g) }));
+        target.appendChild(el('ul', { class: 'clist' }, part.map(function (c) { return S.courseRow(c, openEnroll); })));
+      });
     }).catch(function () { S.clear(target).appendChild(failed()); });
   }
 
@@ -56,11 +63,18 @@
       .then(function (r) {
         var rows = r[0], cl = r[1], cs = r[2]; S.clear(target);
         if (!rows.length) return target.appendChild(empty('empty_teachers'));
-        target.appendChild(el('ul', { class: 'tgrid' }, rows.map(function (x) {
+        function fig(x) {
           var ids = {}; cl.forEach(function (k) { if (k.teacher_id === x.id) ids[k.course_id] = 1; });
           var names = cs.filter(function (c) { return ids[c.id]; }).map(function (c) { return S.pick(c, 'title'); });
           return S.teacherFigure(x, names);
-        })));
+        }
+        if (limit) return target.appendChild(el('ul', { class: 'tgrid' }, rows.map(fig)));
+        ['local', 'foreign'].forEach(function (g) {
+          var part = rows.filter(function (x) { return (x.teacher_type || 'local') === g; });
+          if (!part.length) return;
+          target.appendChild(el('h2', { class: 'grp', text: t('grpt_' + g) }));
+          target.appendChild(el('ul', { class: 'tgrid' }, part.map(fig)));
+        });
       }).catch(function () { S.clear(target).appendChild(failed()); });
   }
 
@@ -119,13 +133,15 @@
       var sumBox = el('div', { class: 'summary' });
       function paintSum() {
         S.clear(sumBox); var cur = S.cart.items();
+        var curSet = []; cur.forEach(function (i) { var k = i.currency || 'LYD'; if (curSet.indexOf(k) < 0) curSet.push(k); });
         sumBox.appendChild(el('h2', { text: t('cart_title'), style: 'margin-bottom:8px' }));
         cur.forEach(function (i, idx) {
           sumBox.appendChild(el('div', { class: 'line-item' }, el('span', null, i.title, i.class_name ? el('small', { class: 'muted', text: ' · ' + i.class_name }) : null),
-            el('span', null, el('b', { text: S.money(Number(i.price || 0) * (i.qty || 1)) }), ' ', el('button', { type: 'button', class: 'x', onclick: function () { S.cart.remove(idx); location.reload(); }, text: t('remove') }))));
+            el('span', null, el('b', { text: S.money(Number(i.price || 0) * (i.qty || 1), i.currency) }), ' ', el('button', { type: 'button', class: 'x', onclick: function () { S.cart.remove(idx); location.reload(); }, text: t('remove') }))));
         });
-        if (fee) sumBox.appendChild(el('div', { class: 'line-item' }, el('span', { text: t('delivery') }), el('b', { text: S.money(fee) })));
-        sumBox.appendChild(el('div', { class: 'tot' }, el('span', { text: t('total') }), el('span', { text: S.money(sub + fee) })));
+        if (fee) sumBox.appendChild(el('div', { class: 'line-item' }, el('span', { text: t('delivery') }), el('b', { text: S.money(fee, 'LYD') })));
+        if (curSet.length > 1) sumBox.appendChild(el('p', { class: 'meta', style: 'color:#b42318', text: t('mixed_cur') }));
+        sumBox.appendChild(el('div', { class: 'tot' }, el('span', { text: t('total') }), el('span', { text: S.money(sub + fee, curSet[0] || 'LYD') })));
       }
       function field(key, name, type, req, extra) { return el('label', { class: 'f' }, t(key), el('input', Object.assign({ type: type || 'text', name: name, required: req ? true : null, autocomplete: 'off' }, extra || {}))); }
       var file = el('input', { type: 'file', name: 'receipt', accept: 'image/*,application/pdf' });
@@ -174,9 +190,9 @@
         var s = o.status, kids = [];
         kids.push(el('span', { class: 'badge ' + s, text: t('st_' + s) }), el('p', { text: t('st_' + s + '_d'), style: 'margin-top:10px' }));
         if (o.admin_note) kids.push(el('p', null, el('b', { text: t('note_from_us') + ': ' }), o.admin_note));
-        var items = el('div', null, (o.items || []).map(function (i) { return el('div', { class: 'line-item' }, el('span', { text: i.title + (i.qty > 1 ? ' × ' + i.qty : '') }), el('b', { text: S.money(i.unit_price * i.qty) })); }));
-        if (Number(o.delivery_fee)) items.appendChild(el('div', { class: 'line-item' }, el('span', { text: t('delivery') }), el('b', { text: S.money(o.delivery_fee) })));
-        items.appendChild(el('div', { class: 'tot' }, el('span', { text: t('total') }), el('span', { text: S.money(o.total) })));
+        var items = el('div', null, (o.items || []).map(function (i) { return el('div', { class: 'line-item' }, el('span', { text: i.title + (i.qty > 1 ? ' × ' + i.qty : '') }), el('b', { text: S.money(i.unit_price * i.qty, o.currency) })); }));
+        if (Number(o.delivery_fee)) items.appendChild(el('div', { class: 'line-item' }, el('span', { text: t('delivery') }), el('b', { text: S.money(o.delivery_fee, 'LYD') })));
+        items.appendChild(el('div', { class: 'tot' }, el('span', { text: t('total') }), el('span', { text: S.money(o.total, o.currency) })));
         var blocks = [el('div', { class: 'panel' }, kids), el('div', { class: 'panel' }, items)];
         if (s === 'awaiting_payment' || s === 'receipt_uploaded' || s === 'rejected') {
           var rows = o.payment_method === 'bank_transfer' ? [[t('bank'), st.bank_name], [t('account_name'), st.bank_account_name], [t('account_no'), st.bank_account_number]]
