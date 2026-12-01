@@ -17,7 +17,7 @@
       lat_courses: 'Courses', lat_teachers: 'Teachers', lat_books: 'Books', lat_how: 'How to enroll', lat_portal: 'Student portal', lat_contact: 'Contact us',
       sec_courses: 'Courses', sec_teachers: 'Our teachers', sec_books: 'Books', sec_how: 'How to enroll', sec_contact: 'Contact',
       all_courses: 'All courses', all_teachers: 'All teachers', all_books: 'All books',
-      sessions: 'sessions', minutes: 'min each', details: 'Details', enroll: 'Enroll', price_request: 'Price on request', mixed_cur: 'Your cart has items in different currencies. Please order them separately.', ask_course: 'Ask about this course', add_cart: 'Add to cart', in_cart: 'In your cart',
+      sessions: 'sessions', minutes: 'min each', details: 'Details', enroll: 'Enroll', price_request: 'Price on request', ask_course: 'Ask about this course', mixed_cur: 'Your cart has items in different currencies. Please order them separately.', add_cart: 'Add to cart', in_cart: 'In your cart',
       choose_class: 'Choose a class', no_class: 'No class is open yet. Send an enrollment request and we will place you in the next one.',
       class_any: 'Place me in the next available class', starts: 'Starts', in_progress: 'In progress, you can still join', grp_local: 'Courses with Libyan teachers', grp_foreign: 'Courses with international teachers', grpt_local: 'Libyan teachers', grpt_foreign: 'International teachers', seats_left: 'seats left', full: 'Full', taught_by: 'Taught by',
       format_digital: 'PDF download', format_physical: 'Printed copy', out_of_stock: 'Out of stock', by: 'by', qty: 'Copies',
@@ -47,7 +47,7 @@
       lat_courses: 'الدورات', lat_teachers: 'المدرّسون', lat_books: 'الكتب', lat_how: 'كيف أسجّل', lat_portal: 'بوابة الطلبة', lat_contact: 'تواصل معنا',
       sec_courses: 'الدورات', sec_teachers: 'مدرّسونا', sec_books: 'الكتب', sec_how: 'كيف تسجّل', sec_contact: 'تواصل معنا',
       all_courses: 'كل الدورات', all_teachers: 'كل المدرّسين', all_books: 'كل الكتب',
-      sessions: 'حصة', minutes: 'دقيقة للحصة', details: 'التفاصيل', enroll: 'سجّل', price_request: 'السعر عند الطلب', mixed_cur: 'سلتك فيها عناصر بعملات مختلفة. يرجى طلبها بشكل منفصل.', ask_course: 'اسأل عن هذه الدورة', add_cart: 'أضف إلى السلة', in_cart: 'في السلة',
+      sessions: 'حصة', minutes: 'دقيقة للحصة', details: 'التفاصيل', enroll: 'سجّل', price_request: 'السعر عند الطلب', ask_course: 'اسأل عن هذه الدورة', mixed_cur: 'سلتك فيها عناصر بعملات مختلفة. يرجى طلبها بشكل منفصل.', add_cart: 'أضف إلى السلة', in_cart: 'في السلة',
       choose_class: 'اختر المجموعة', no_class: 'لا توجد مجموعة مفتوحة الآن. أرسل طلب التسجيل وسنضعك في أقرب مجموعة.',
       class_any: 'ضعوني في أقرب مجموعة متاحة', starts: 'تبدأ', in_progress: 'جارية حاليًا، ويمكنك الانضمام', grp_local: 'دورات مع مدرّسين ليبيين', grp_foreign: 'دورات مع مدرّسين دوليين', grpt_local: 'المدرّسون الليبيون', grpt_foreign: 'المدرّسون الدوليون', seats_left: 'مقاعد متبقية', full: 'مكتملة', taught_by: 'المدرّس',
       format_digital: 'نسخة PDF للتحميل', format_physical: 'نسخة مطبوعة', out_of_stock: 'غير متوفر', by: 'تأليف', qty: 'عدد النسخ',
@@ -73,7 +73,7 @@
   };
 
   /* ---------------------------------------------------------------- language */
-  var lang = 'ar';
+  var lang = 'en';   // default language for first-time visitors; the switch saves their choice
   try { var s = localStorage.getItem('sb_lang'); if (s === 'en' || s === 'ar') lang = s; } catch (e) {}
   function t(k) { return (T[lang] && T[lang][k]) || T.en[k] || k; }
   function setLang(l) { try { localStorage.setItem('sb_lang', l); } catch (e) {} location.reload(); }
@@ -147,19 +147,20 @@
   function paintCount() { var n = cart.items().length; document.querySelectorAll('[data-cart-count]').forEach(function (b) { b.textContent = n ? String(n) : ''; b.hidden = !n; }); }
 
 
+  /* Duotone icon set drawn for SkillBridge: t = tint layer, s = solid layer, a = accent (saffron). */
   var ICON = {
-    courses:'<path d="M4 5h6a3 3 0 0 1 3 3v11a2 2 0 0 0-2-2H4zM20 5h-6a3 3 0 0 0-3 3v11a2 2 0 0 1 2-2h7z"/>',
-    teachers:'<circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/>',
-    books:'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11"/>',
-    how:'<path d="M5 12l4 4 10-10"/><circle cx="12" cy="12" r="9"/>',
-    portal:'<rect x="4" y="5" width="16" height="11" rx="2"/><path d="M9 20h6M12 16v4"/>',
-    contact:'<path d="M4 6h16v12H4zM4 7l8 6 8-6"/>',
-    live:'<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/>',
-    lang:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
-    pay:'<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h3"/>'
+    courses: '<path class="t" d="M5.5 11.2v4.6c0 1.7 2.9 3.6 6.5 3.6s6.5-1.9 6.5-3.6v-4.6L12 14.4z"/><path class="s" d="M12 3.6 1.4 8.9 12 14.2l10.6-5.3z"/><rect class="a" x="19.3" y="9.4" width="1.6" height="6.4" rx=".8"/><circle class="a" cx="20.1" cy="16.9" r="1.6"/>',
+    teachers: '<rect class="t" x="2" y="2.8" width="20" height="13.4" rx="2.6"/><rect class="a" x="13" y="6.4" width="6" height="1.9" rx=".95"/><rect class="a" x="15" y="10" width="4" height="1.9" rx=".95"/><circle class="s" cx="8.4" cy="9.6" r="3.1"/><path class="s" d="M2.6 21.2c0-3.4 2.6-5.8 5.8-5.8s5.8 2.4 5.8 5.8z"/>',
+    books: '<rect class="t" x="2.5" y="15.4" width="19" height="5.2" rx="1.6"/><rect class="s" x="4.6" y="9.8" width="15.4" height="5.2" rx="1.6"/><rect class="a" x="3.4" y="4.2" width="13.4" height="5.2" rx="1.6"/><rect class="t" x="7" y="11.6" width="7" height="1.6" rx=".8"/>',
+    how: '<path class="tl" d="M5 5.2h9.6a3.6 3.6 0 0 1 0 7.2H9.4a3.6 3.6 0 0 0 0 7.2H18"/><circle class="s" cx="5" cy="5.2" r="3"/><circle class="a" cx="19" cy="19.6" r="3.2"/><path class="ck" d="M17.6 19.6l1 1 1.9-2"/>',
+    portal: '<rect class="t" x="2" y="3.6" width="20" height="13.6" rx="2.6"/><path class="s" d="M11 17h2v2.6h3.2v1.8H7.8v-1.8H11z"/><path class="a" d="M7.6 9.5h5.2l-1.7-1.7 1.3-1.3 3.9 3.9-3.9 3.9-1.3-1.3 1.7-1.7H7.6z"/>',
+    contact: '<path class="t" d="M4.2 3.6h11.6a2.6 2.6 0 0 1 2.6 2.6v6.2a2.6 2.6 0 0 1-2.6 2.6H9.2l-4.4 3.6V15H4.2a2.6 2.6 0 0 1-2.6-2.6V6.2a2.6 2.6 0 0 1 2.6-2.6z"/><path class="s" d="M20 8.6h.2a2.2 2.2 0 0 1 2.2 2.2v5.2a2.2 2.2 0 0 1-2.2 2.2H20v3.2l-3.8-3.2h-4.4a2.2 2.2 0 0 1-2-1.4h6.2A4 4 0 0 0 20 12.8z"/><circle class="a" cx="6.4" cy="9.3" r="1.3"/><circle class="a" cx="10" cy="9.3" r="1.3"/><circle class="a" cx="13.6" cy="9.3" r="1.3"/>',
+    live: '<rect class="t" x="1.8" y="5.6" width="14.4" height="12.8" rx="2.8"/><path class="s" d="M17.4 10.4 22.2 7.4v9.2l-4.8-3z"/><circle class="a" cx="6" cy="9.8" r="1.8"/>',
+    lang: '<rect class="t" x="1.8" y="2.6" width="13.4" height="11.4" rx="2.6"/><rect class="s" x="8.8" y="9.8" width="13.4" height="11.4" rx="2.6"/><text class="gl ga" x="8.4" y="10.9">ع</text><text class="gl gb" x="15.5" y="18.6">A</text>',
+    pay: '<rect class="t" x="1.6" y="4.6" width="17.4" height="12.4" rx="2.6"/><rect class="s" x="1.6" y="7.6" width="17.4" height="2.8"/><circle class="a" cx="17.8" cy="16.4" r="4.8"/><path class="ck" d="M17.8 14.2v4.4M16.4 15.3h2.2a.9.9 0 0 1 0 1.8h-1.6a.9.9 0 0 0 0 1.8h2.2"/>'
   };
-  function icon(n, size) { var s = document.createElement('span'); s.className = 'ico'; s.setAttribute('aria-hidden', 'true'); size = size || 26;
-    s.innerHTML = '<svg viewBox="0 0 24 24" width="' + size + '" height="' + size + '" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + (ICON[n] || '') + '</svg>'; return s; }
+  function icon(n, size) { var s = document.createElement('span'); s.className = 'ico ico-' + n; s.setAttribute('aria-hidden', 'true'); size = size || 26;
+    s.innerHTML = '<svg viewBox="0 0 24 24" width="' + size + '" height="' + size + '" style="direction:ltr">' + (ICON[n] || '') + '</svg>'; return s; }
 
   /* ---------------------------------------------------------------- shared pieces */
   function initials(s) { return String(s || '?').trim().split(/\s+/).slice(0, 2).map(function (w) { return w.charAt(0); }).join('').toUpperCase(); }
@@ -168,15 +169,15 @@
     var links = [['index.html#courses', 'nav_courses', 'courses'], ['teachers.html', 'nav_teachers', 'teachers'], ['books.html', 'nav_books', 'books'], ['index.html#contact', 'nav_contact', 'contact']];
     links[0][0] = 'courses.html';
     var nav = el('nav', { class: 'nav', id: 'nav', 'aria-label': 'Main' },
-      links.map(function (l) { return el('a', { href: l[0], class: active === l[2] ? 'on' : null, 'aria-current': active === l[2] ? 'page' : null, text: t(l[1]) }); }),
-      el('a', { href: CFG.PORTAL, class: 'portal', text: t('nav_portal') }));
+      links.map(function (l) { return el('a', { href: l[0], class: active === l[2] ? 'on' : null, 'aria-current': active === l[2] ? 'page' : null }, icon(l[2], 18), el('span', { text: t(l[1]) })); }),
+      el('a', { href: CFG.PORTAL, class: 'portal' }, icon('portal', 18), el('span', { text: t('nav_portal') })));
     var btn = el('button', { class: 'menu', type: 'button', 'aria-label': 'Menu', 'aria-expanded': 'false', onclick: function (e) { var o = nav.classList.toggle('open'); e.currentTarget.setAttribute('aria-expanded', o ? 'true' : 'false'); } },
       el('span'), el('span'), el('span'));
     return el('header', { class: 'top' },
       el('div', { class: 'util' }, el('div', { class: 'wrap' }, el('span', { text: lang === 'ar' ? 'دورات • مدرّسون • كتب' : 'Courses • Teachers • Books' }), el('span', { class: 'utilr', id: 'utilr' }))),
       el('div', { class: 'wrap bar' },
         el('a', { class: 'brand', href: 'index.html', 'aria-label': 'SkillBridge International' },
-          el('img', { src: 'assets/logo-mark.png', alt: '', width: 44, height: 44 }),
+          el('img', { src: 'assets/brand/mark-reverse.webp', alt: '', width: 480, height: 266 }),
           el('span', { class: 'bname' }, el('b', { text: lang === 'ar' ? 'جسر المهارة' : 'SkillBridge' }), el('small', { text: lang === 'ar' ? 'SkillBridge International' : 'International' }))),
         nav,
         el('div', { class: 'tools' },
@@ -194,10 +195,10 @@
     var addr = S['address_' + lang] || S.address_en; if (addr) info.push(el('li', null, el('span', { text: t('address') }), el('b', { text: addr })));
     return el('footer', { class: 'foot', id: 'contact' },
       el('div', { class: 'wrap footgrid' },
-        el('div', null, el('img', { src: 'assets/logo.png', alt: 'SkillBridge International', width: 120, height: 120, class: 'footlogo' })),
+        el('div', null, el('img', { src: 'assets/brand/logo-reverse.webp', alt: 'SkillBridge International', width: 720, height: 590, class: 'footlogo' })),
         el('div', null, el('h2', { text: t('sec_contact') }), info.length ? el('ul', { class: 'info' }, info) : el('p', { class: 'muted', text: '' })),
         el('div', null, el('h2', { text: t('about') }), el('p', { text: S['about_' + lang] || S.about_en || t('hero_text') }))),
-      el('div', { class: 'wrap legal' }, el('span', { text: '© ' + new Date().getFullYear() + ' ' + t('footer_rights') })));
+      el('div', { class: 'wrap legal' }, el('span', { text: '© ' + new Date().getFullYear() + ' ' + t('footer_rights') + ' · v2026-12-02' })));
   }
 
   function mount(active) {
@@ -226,7 +227,7 @@
     return el('li', { class: 'crow' },
       el('div', { class: 'cpic' }, pic),
       el('div', { class: 'cbody' },
-        el('h3', { text: title + (level && title.indexOf(level) < 0 ? ' · ' + level : '') }),
+        el('h3', { text: title + (level ? ' · ' + level : '') }),
         sum ? el('p', { text: sum }) : null,
         el('p', { class: 'meta', text: c.sessions + ' ' + t('sessions') + ' · ' + c.minutes + ' ' + t('minutes') })),
       el('div', { class: 'cprice' }, c.price == null ? priceless(c) : el('b', { text: money(c.price, c.price_currency) }),
