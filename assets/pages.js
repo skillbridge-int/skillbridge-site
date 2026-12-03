@@ -58,7 +58,7 @@
     }).catch(function () { S.clear(target).appendChild(failed()); });
   }
 
-  function loadTeachers(target, limit) {
+  function loadTeachers(target, limit, sub) {
     Promise.all([S.get('public_teachers', 'select=*&order=name_en.asc' + (limit ? '&limit=' + limit : '')), S.get('public_classes', 'select=teacher_id,course_id').catch(function () { return []; }), S.get('public_courses', 'select=id,title_en,title_ar').catch(function () { return []; })])
       .then(function (r) {
         var rows = r[0], cl = r[1], cs = r[2]; S.clear(target);
@@ -72,10 +72,18 @@
         ['local', 'foreign'].forEach(function (g) {
           var part = rows.filter(function (x) { return (x.teacher_type || 'local') === g; });
           if (!part.length) return;
-          target.appendChild(el('h2', { class: 'grp', text: t('grpt_' + g) }));
+          target.appendChild(el(sub ? 'h3' : 'h2', { class: 'grp', text: t('grpt_' + g) }));
           target.appendChild(el('ul', { class: 'tgrid' }, part.map(fig)));
         });
       }).catch(function () { S.clear(target).appendChild(failed()); });
+  }
+
+  function loadTeam(target, limit) {
+    S.get('public_team', 'select=*&order=sort.asc,name_en.asc' + (limit ? '&limit=' + limit : '')).then(function (rows) {
+      S.clear(target);
+      if (!rows.length) return target.appendChild(empty('empty_team'));
+      target.appendChild(el('ul', { class: 'tgrid' }, rows.map(function (x) { return S.teacherFigure(x, null); })));
+    }).catch(function () { S.clear(target).appendChild(el('p', { class: 'muted', text: '' })); });
   }
 
   function bookCard(b) {
@@ -216,5 +224,5 @@
     });
   }
 
-  window.SBPages = { loadCourses: loadCourses, loadTeachers: loadTeachers, loadBooks: loadBooks, checkout: checkout, order: order };
+  window.SBPages = { loadTeam: loadTeam, loadCourses: loadCourses, loadTeachers: loadTeachers, loadBooks: loadBooks, checkout: checkout, order: order };
 })();

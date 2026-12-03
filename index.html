@@ -9,7 +9,7 @@
 <link rel="preload" href="assets/fonts/plex-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/plex-arabic-700.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="theme-color" content="#12284a">
-<link rel="stylesheet" href="assets/site.css?v=20261202">
+<link rel="stylesheet" href="assets/site.css?v=20261203">
 </head>
 <body>
 <div id="hdr"></div>
@@ -25,23 +25,25 @@
 <section class="sec alt"><div class="wrap"><h2 data-i18n="why" style="margin-bottom:24px"></h2><div class="why" id="why"></div></div></section>
 <section class="sec"><div class="wrap"><h2 data-i18n="sec_how" style="margin-bottom:18px"></h2>
 <ol class="steps"><li><h3 data-i18n="step1_t"></h3><p data-i18n="step1_p"></p></li><li><h3 data-i18n="step2_t"></h3><p data-i18n="step2_p"></p></li><li><h3 data-i18n="step3_t"></h3><p data-i18n="step3_p"></p></li></ol></div></section>
-<section class="sec"><div class="wrap"><div class="sechead"><h2 data-i18n="sec_teachers"></h2><a href="teachers.html" data-i18n="all_teachers"></a></div><div id="teachers"></div></div></section>
+<section class="sec" id="team"><div class="wrap"><div class="sechead"><h2 data-i18n="sec_team"></h2><a href="team.html" data-i18n="all_team"></a></div>
+<div class="tsplit"><div><h3 class="sub" data-i18n="sec_mgmt"></h3><div id="mgmt"></div></div><div><h3 class="sub" data-i18n="sec_teach"></h3><div id="teachers"></div></div></div></div></section>
 <section class="sec alt"><div class="wrap"><div class="sechead"><h2 data-i18n="sec_books"></h2><a href="books.html" data-i18n="all_books"></a></div><div id="books"></div></div></section>
 
 <section class="sec" style="padding-top:0"><div class="wrap"><div class="cta"><div><h2 data-i18n="cta_t"></h2><p data-i18n="cta_p"></p></div><a class="btn" href="courses.html" data-i18n="cta_courses"></a></div></div></section>
 </main>
 <div id="ftr"></div>
-<script src="assets/app.js?v=20261202"></script>
-<script src="assets/pages.js?v=20261202"></script>
+<script src="assets/app.js?v=20261203"></script>
+<script src="assets/pages.js?v=20261203"></script>
 <script>
 SB.mount('');
 var L=document.getElementById('lat');
-[['courses.html','lat_courses','courses'],['teachers.html','lat_teachers','teachers'],['books.html','lat_books','books'],['#how','lat_how','how'],[SB.CFG.PORTAL,'lat_portal','portal'],['#contact','lat_contact','contact']].forEach(function(x){
+[['courses.html','lat_courses','courses'],['team.html','lat_team','teachers'],['books.html','lat_books','books'],['#how','lat_how','how'],[SB.CFG.PORTAL,'lat_portal','portal'],['#contact','lat_contact','contact']].forEach(function(x){
   L.appendChild(SB.el('li',null,SB.el('a',{href:x[0]},SB.icon(x[2],26),SB.el('span',{text:SB.t(x[1])}))));});
 [['teachers','v1'],['live','v2'],['lang','v3'],['pay','v4']].forEach(function(x){document.getElementById('why').appendChild(SB.el('div',null,SB.icon(x[0],28),SB.el('h3',{text:SB.t(x[1]+'_t')}),SB.el('p',{text:SB.t(x[1]+'_p')})));});
 document.querySelector('.steps').parentNode.parentNode.id='how';
 SBPages.loadCourses(document.getElementById('courses'),4);
-SBPages.loadTeachers(document.getElementById('teachers'),4);
+SBPages.loadTeam(document.getElementById('mgmt'),2);
+SBPages.loadTeachers(document.getElementById('teachers'),2,true);
 SBPages.loadBooks(document.getElementById('books'),4);
 </script>
 </body>
