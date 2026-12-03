@@ -11,7 +11,7 @@
   /* ---------------------------------------------------------------- words */
   var T = {
     en: {
-      nav_courses: 'Courses', nav_teachers: 'Teachers', nav_team: 'Our team', lat_team: 'Our team', sec_team: 'Our team', sec_mgmt: 'Team', sec_teach: 'Teachers', all_team: 'Meet the full team', empty_team: 'Team profiles will appear here soon.', nav_books: 'Books', nav_contact: 'Contact', nav_portal: 'Student portal', nav_cart: 'Cart',
+      nav_courses: 'Courses', nav_teachers: 'Teachers', nav_team: 'Our team', lat_team: 'Our team', sec_team: 'Our team', sec_mgmt: 'Management', sec_teach: 'Teachers', all_team: 'Meet the full team', empty_team: 'Team profiles will appear here soon.', nav_books: 'Books', nav_contact: 'Contact', nav_portal: 'Student portal', nav_cart: 'Cart',
       hero_title: 'Learn without borders', hero_text: 'Language courses and training with specialist teachers, and books that keep you going between lessons.',
       cta_courses: 'See courses', cta_books: 'Browse books',
       lat_courses: 'Courses', lat_teachers: 'Teachers', lat_books: 'Books', lat_how: 'How to enroll', lat_portal: 'Student portal', lat_contact: 'Contact us',
@@ -41,7 +41,7 @@
       lang_switch: 'عربي', v1_t:'Specialist teachers', v1_p:'Teachers chosen for their subject, with profiles you can read before you enroll.', v2_t:'Live classes', v2_p:'Classes with fixed schedules and start dates, led by a named teacher.', v3_t:'Arabic and English', v3_p:'The whole site and the student portal work in both languages.', v4_t:'Easy payment', v4_p:'Bank transfer, e-wallet or at the center. Upload your receipt and we confirm it.', cta_t:'Ready to start learning?', cta_p:'Pick a course, choose your class and send your order in a few minutes.', why:'Why SkillBridge', phone: 'Phone', whatsapp: 'WhatsApp', email: 'Email', address: 'Address', about: 'About us'
     },
     ar: {
-      nav_courses: 'الدورات', nav_teachers: 'المدرّسون', nav_team: 'فريقنا', lat_team: 'فريقنا', sec_team: 'فريقنا', sec_mgmt: 'الفريق', sec_teach: 'المدرّسون', all_team: 'تعرّف على الفريق كاملًا', empty_team: 'ستظهر ملفات الفريق هنا قريبًا.', nav_books: 'الكتب', nav_contact: 'تواصل معنا', nav_portal: 'بوابة الطلبة', nav_cart: 'السلة',
+      nav_courses: 'الدورات', nav_teachers: 'المدرّسون', nav_team: 'فريقنا', lat_team: 'فريقنا', sec_team: 'فريقنا', sec_mgmt: 'الإدارة', sec_teach: 'المدرّسون', all_team: 'تعرّف على الفريق كاملًا', empty_team: 'ستظهر ملفات الفريق هنا قريبًا.', nav_books: 'الكتب', nav_contact: 'تواصل معنا', nav_portal: 'بوابة الطلبة', nav_cart: 'السلة',
       hero_title: 'تعلّم بلا حدود', hero_text: 'دورات لغات وتدريب مع مدرّسين مختصين، وكتب ترافقك بين الدروس.',
       cta_courses: 'استعرض الدورات', cta_books: 'تصفّح الكتب',
       lat_courses: 'الدورات', lat_teachers: 'المدرّسون', lat_books: 'الكتب', lat_how: 'كيف أسجّل', lat_portal: 'بوابة الطلبة', lat_contact: 'تواصل معنا',
