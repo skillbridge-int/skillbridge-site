@@ -48,13 +48,7 @@
     S.get('public_courses', 'select=*&order=title_en.asc' + (limit ? '&limit=' + limit : '')).then(function (rows) {
       S.clear(target);
       if (!rows.length) return target.appendChild(empty('empty_courses'));
-      if (limit) return target.appendChild(el('ul', { class: 'clist' }, rows.map(function (c) { return S.courseRow(c, openEnroll); })));
-      ['local', 'foreign'].forEach(function (g) {
-        var part = rows.filter(function (c) { return (c.teacher_type || 'local') === g; });
-        if (!part.length) return;
-        target.appendChild(el('h2', { class: 'grp', text: t('grp_' + g) }));
-        target.appendChild(el('ul', { class: 'clist' }, part.map(function (c) { return S.courseRow(c, openEnroll); })));
-      });
+      target.appendChild(el('ul', { class: 'clist' }, rows.map(function (c) { return S.courseRow(c, openEnroll); })));
     }).catch(function () { S.clear(target).appendChild(failed()); });
   }
 
