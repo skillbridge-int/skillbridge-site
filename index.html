@@ -9,7 +9,7 @@
 <link rel="preload" href="assets/fonts/plex-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/plex-arabic-700.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="theme-color" content="#12284a">
-<link rel="stylesheet" href="assets/site.css?v=20261208">
+<link rel="stylesheet" href="assets/site.css?v=20261209">
 </head>
 <body>
 <div id="hdr"></div>
@@ -32,8 +32,8 @@
 <section class="sec" style="padding-top:0"><div class="wrap"><div class="cta"><div><h2 data-i18n="cta_t"></h2><p data-i18n="cta_p"></p></div><a class="btn" href="courses.html" data-i18n="cta_courses"></a></div></div></section>
 </main>
 <div id="ftr"></div>
-<script src="assets/app.js?v=20261208"></script>
-<script src="assets/pages.js?v=20261208"></script>
+<script src="assets/app.js?v=20261209"></script>
+<script src="assets/pages.js?v=20261209"></script>
 <script>
 SB.mount('');
 var L=document.getElementById('lat');
@@ -42,8 +42,8 @@ var L=document.getElementById('lat');
 [['teachers','v1'],['live','v2'],['lang','v3'],['pay','v4']].forEach(function(x){document.getElementById('why').appendChild(SB.el('div',null,SB.icon(x[0],28),SB.el('h3',{text:SB.t(x[1]+'_t')}),SB.el('p',{text:SB.t(x[1]+'_p')})));});
 document.querySelector('.steps').parentNode.parentNode.id='how';
 SBPages.loadCourses(document.getElementById('courses'),4);
-SBPages.loadTeam(document.getElementById('mgmt'),2);
-SBPages.loadTeachers(document.getElementById('teachers'),2,true);
+SBPages.loadTeam(document.getElementById('mgmt'),4);
+SBPages.loadTeachers(document.getElementById('teachers'),4,true);
 SBPages.loadBooks(document.getElementById('books'),4);
 </script>
 </body>
