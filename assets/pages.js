@@ -73,10 +73,19 @@
   }
 
   function loadTeam(target, limit) {
-    S.get('public_team', 'select=*&order=sort.asc,name_en.asc' + (limit ? '&limit=' + limit : '')).then(function (rows) {
+    S.get('public_team', 'select=*&order=level.asc,sort.asc,name_en.asc' + (limit ? '&limit=' + limit : '')).then(function (rows) {
       S.clear(target);
       if (!rows.length) return target.appendChild(empty('empty_team'));
-      target.appendChild(el('ul', { class: 'tgrid' }, rows.map(function (x) { return S.teacherFigure(x, null); })));
+      if (limit) return target.appendChild(el('ul', { class: 'tgrid' }, rows.map(function (x) { return S.teacherFigure(x, null); })));
+      /* organisation chart: one centred row per level, joined by a connector */
+      var levels = [];
+      rows.forEach(function (x) { var k = x.level || 1; if (levels.indexOf(k) < 0) levels.push(k); });
+      var org = el('div', { class: 'org' });
+      levels.forEach(function (k, n) {
+        if (n) org.appendChild(el('div', { class: 'orglink', 'aria-hidden': 'true' }));
+        org.appendChild(el('ul', { class: 'orgrow' }, rows.filter(function (x) { return (x.level || 1) === k; }).map(function (x) { return S.teacherFigure(x, null); })));
+      });
+      target.appendChild(org);
     }).catch(function () { S.clear(target).appendChild(el('p', { class: 'muted', text: '' })); });
   }
 

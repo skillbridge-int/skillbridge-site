@@ -329,3 +329,23 @@ label.f{color:#fff}
 .tsec .tfig{padding:0;border:0;background:none}
 .tsec .tfig .bio{text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto;line-height:1.8;font-size:.95rem;margin:10px 0 0;max-width:none}
 .tsec .tfig .meta{margin-bottom:0}
+
+/* Organisation chart on the Our team page */
+.org{display:flex;flex-direction:column;align-items:center}
+.orgrow{list-style:none;margin:0;padding:0;display:flex;justify-content:center;gap:40px;flex-wrap:wrap;width:100%}
+.orgrow .tfig{width:min(300px,100%);text-align:center}
+.orgrow .tfig .tpic{margin-inline:auto}
+.orgrow .tfig .bio{text-align:justify}
+.orglink{position:relative;width:2px;height:42px;margin:10px 0 18px;background:linear-gradient(var(--saffron),rgba(232,161,58,.25))}
+.orglink::after{content:"";position:absolute;left:50%;bottom:-6px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--saffron)}
+.tfig .tpic img{object-position:50% 22%}
+.tsec#teachers::before{content:"";display:block;width:2px;height:42px;margin:0 auto 26px;background:linear-gradient(rgba(232,161,58,.25),var(--saffron))}
+
+/* Our team page: one centred chart, management on top, teachers below */
+.teamnav{justify-content:center}
+.tsec>h2,.tsec .grp{text-align:center}
+.orgrow .tfig{width:min(380px,100%)}
+.tsec .tgrid{display:flex;flex-wrap:wrap;justify-content:center;gap:36px 40px}
+.tsec .tgrid .tfig{width:min(300px,100%);text-align:center}
+.tsec .tgrid .tfig .tpic{margin-inline:auto}
+.tsec .tgrid .tfig .bio{text-align:justify}

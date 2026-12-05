@@ -124,7 +124,7 @@
       method: 'POST', headers: headers({ 'Content-Type': file.type || 'application/octet-stream', 'x-upsert': 'false' }), body: file
     }).then(function (r) { if (!r.ok) throw new Error('upload_failed'); return path; });
   }
-  function media(bucket, path) { return path ? CFG.URL + '/storage/v1/object/public/' + bucket + '/' + path.split('/').map(encodeURIComponent).join('/') : null; }
+  function media(bucket, path) { if (path && /^assets\//.test(path)) return path; return path ? CFG.URL + '/storage/v1/object/public/' + bucket + '/' + path.split('/').map(encodeURIComponent).join('/') : null; }
 
   var settingsP = null;
   function settings() {
@@ -198,7 +198,7 @@
         el('div', null, el('img', { src: 'assets/brand/logo-reverse.webp', alt: 'SkillBridge International', width: 720, height: 590, class: 'footlogo' })),
         el('div', null, el('h2', { text: t('sec_contact') }), info.length ? el('ul', { class: 'info' }, info) : el('p', { class: 'muted', text: '' })),
         el('div', null, el('h2', { text: t('about') }), el('p', { text: S['about_' + lang] || S.about_en || t('hero_text') }))),
-      el('div', { class: 'wrap legal' }, el('span', { text: '© ' + new Date().getFullYear() + ' ' + t('footer_rights') + ' · v2026-12-03' })));
+      el('div', { class: 'wrap legal' }, el('span', { text: '© ' + new Date().getFullYear() + ' ' + t('footer_rights') + ' · v2026-12-06' })));
   }
 
   function mount(active) {
