@@ -349,3 +349,11 @@ label.f{color:#fff}
 .tsec .tgrid .tfig{width:min(300px,100%);text-align:center}
 .tsec .tgrid .tfig .tpic{margin-inline:auto}
 .tsec .tgrid .tfig .bio{text-align:justify}
+
+.vres{border-radius:14px;padding:20px 22px;border:1px solid var(--line);background:#fff}
+.vres.good{border-color:#16a34a;background:#f0fdf4}.vres.bad{border-color:#dc2626;background:#fef2f2}
+.vres h2{margin:0 0 12px;font-size:1.25rem}.vres.good h2{color:#166534}.vres.bad h2{color:#991b1b}
+.vrow{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-top:1px solid rgba(0,0,0,.08)}.vrow span{color:#5b6b86}
+.vres,.vres b{color:#10264d}.vres.good h2{color:#166534}.vres.bad h2{color:#991b1b}
+#vf label{display:grid;gap:6px;color:#fff}
+#vf input{width:100%;padding:12px 14px;border-radius:10px;border:1px solid #9fb8d8;font:inherit;font-size:1rem;background:#fff;color:#10264d;letter-spacing:.04em}

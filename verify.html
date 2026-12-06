@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Verify a certificate · SkillBridge International</title>
+<link rel="icon" href="assets/favicon.png">
+<meta name="theme-color" content="#12284a">
+<link rel="stylesheet" href="assets/site.css?v=20261212">
+</head>
+<body>
+<div id="hdr"></div>
+<main>
+<section class="pagehead"><div class="wrap"><h1 data-i18n="v_title" style="font-size:2rem"></h1></div></section>
+<section class="sec"><div class="wrap" style="max-width:620px">
+<p data-i18n="v_intro"></p>
+<form id="vf" class="form" style="display:grid;gap:12px;margin-top:16px" autocomplete="off">
+<label><span data-i18n="v_ref"></span><input id="ref" required placeholder="SB-2026-0001" style="direction:ltr"></label>
+<label><span data-i18n="v_code"></span><input id="code" required placeholder="XXXX-XXXX" style="direction:ltr"></label>
+<button class="btn" id="vb" data-i18n="v_btn"></button>
+</form>
+<div id="res" style="margin-top:22px"></div>
+</div></section>
+</main>
+<div id="ftr"></div>
+<script src="assets/app.js?v=20261212"></script>
+<script>
+SB.mount('');
+var q = new URLSearchParams(location.search);
+document.getElementById('ref').value = q.get('ref') || '';
+document.getElementById('code').value = q.get('code') || '';
+function show(j) {
+  var box = SB.clear(document.getElementById('res')), t = SB.t, el = SB.el;
+  if (!j.found) { box.appendChild(el('div', { class: 'vres bad' }, el('b', { text: t('v_nf') }))); return; }
+  var ok = j.status === 'issued', ar = SB.lang === 'ar';
+  var row = function (k, v) { return el('div', { class: 'vrow' }, el('span', { text: t(k) }), el('b', { text: v })); };
+  var course = (ar && j.course_ar) ? j.course_ar : j.course;
+  box.appendChild(el('div', { class: 'vres ' + (ok ? 'good' : 'bad') },
+    el('h2', { text: (ok ? '✓ ' : '✕ ') + t(ok ? 'v_ok' : 'v_revoked') }),
+    row('v_ref', j.reference), row('v_student', j.student), row('v_course', course + (j.level ? ' · ' + j.level : '')),
+    row('v_date', j.issued_on), j.hours ? row('v_hours', String(j.hours)) : null, !ok && j.cancelled_on ? row('v_cancelled', j.cancelled_on) : null));
+}
+function run() {
+  var b = document.getElementById('vb'); b.disabled = true; b.textContent = SB.t('v_busy');
+  SB.rpc('verify_certificate', { p_ref: document.getElementById('ref').value, p_code: document.getElementById('code').value })
+    .then(show).catch(function (e) { var box = SB.clear(document.getElementById('res')); box.appendChild(SB.el('div', { class: 'vres bad' }, SB.el('b', { text: e.message }))); })
+    .then(function () { b.disabled = false; b.textContent = SB.t('v_btn'); });
+}
+document.getElementById('vf').addEventListener('submit', function (e) { e.preventDefault(); run(); });
+if (q.get('ref') && q.get('code')) run();
+</script>
+</body>
+</html>

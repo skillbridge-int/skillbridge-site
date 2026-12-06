@@ -11,7 +11,7 @@
   /* ---------------------------------------------------------------- words */
   var T = {
     en: {
-      nav_courses: 'Courses', nav_teachers: 'Teachers', nav_team: 'Our team', lat_team: 'Our team', sec_team: 'Our team', sec_mgmt: 'Management', sec_teach: 'Teachers', all_team: 'Meet the full team', empty_team: 'Team profiles will appear here soon.', nav_books: 'Books', nav_contact: 'Contact', nav_portal: 'Student portal', nav_cart: 'Cart',
+      nav_courses: 'Courses', nav_teachers: 'Teachers', nav_team: 'Our team', lat_team: 'Our team', sec_team: 'Our team', sec_mgmt: 'Management', sec_teach: 'Teachers', all_team: 'Meet the full team', empty_team: 'Team profiles will appear here soon.', nav_books: 'Books', nav_contact: 'Contact', nav_portal: 'Student portal', nav_cart: 'Cart', v_title: 'Verify a certificate', v_intro: 'Enter the reference number and the verification code printed on the certificate, or scan its QR code.', v_ref: 'Reference number', v_code: 'Verification code', v_btn: 'Verify', v_ok: 'This certificate is genuine', v_revoked: 'This certificate has been cancelled', v_nf: 'No certificate matches these details. Check the reference and the code and try again.', v_student: 'Awarded to', v_course: 'Course', v_date: 'Issued on', v_hours: 'Course hours', v_cancelled: 'Cancelled on', v_busy: 'Checking…',
       hero_title: 'Learn without borders', hero_text: 'Language courses and training with specialist teachers, and books that keep you going between lessons.',
       cta_courses: 'See courses', cta_books: 'Browse books',
       lat_courses: 'Courses', lat_teachers: 'Teachers', lat_books: 'Books', lat_how: 'How to enroll', lat_portal: 'Student portal', lat_contact: 'Contact us',
@@ -41,7 +41,7 @@
       lang_switch: 'عربي', v1_t:'Specialist teachers', v1_p:'Teachers chosen for their subject, with profiles you can read before you enroll.', v2_t:'Live classes', v2_p:'Classes with fixed schedules and start dates, led by a named teacher.', v3_t:'Arabic and English', v3_p:'The whole site and the student portal work in both languages.', v4_t:'Easy payment', v4_p:'Bank transfer, e-wallet or at the center. Upload your receipt and we confirm it.', cta_t:'Ready to start learning?', cta_p:'Pick a course, choose your class and send your order in a few minutes.', why:'Why SkillBridge', phone: 'Phone', whatsapp: 'WhatsApp', email: 'Email', address: 'Address', about: 'About us'
     },
     ar: {
-      nav_courses: 'الدورات', nav_teachers: 'المدرّسون', nav_team: 'فريقنا', lat_team: 'فريقنا', sec_team: 'فريقنا', sec_mgmt: 'الإدارة', sec_teach: 'المدرّسون', all_team: 'تعرّف على الفريق كاملًا', empty_team: 'ستظهر ملفات الفريق هنا قريبًا.', nav_books: 'الكتب', nav_contact: 'تواصل معنا', nav_portal: 'بوابة الطلبة', nav_cart: 'السلة',
+      nav_courses: 'الدورات', nav_teachers: 'المدرّسون', nav_team: 'فريقنا', lat_team: 'فريقنا', sec_team: 'فريقنا', sec_mgmt: 'الإدارة', sec_teach: 'المدرّسون', all_team: 'تعرّف على الفريق كاملًا', empty_team: 'ستظهر ملفات الفريق هنا قريبًا.', nav_books: 'الكتب', nav_contact: 'تواصل معنا', nav_portal: 'بوابة الطلبة', nav_cart: 'السلة', v_title: 'التحقق من شهادة', v_intro: 'أدخل رقم الشهادة ورمز التحقق المطبوعين عليها، أو امسح رمز QR.', v_ref: 'رقم الشهادة', v_code: 'رمز التحقق', v_btn: 'تحقق', v_ok: 'هذه الشهادة صحيحة', v_revoked: 'هذه الشهادة ملغاة', v_nf: 'لا توجد شهادة مطابقة لهذه البيانات. تأكد من الرقم والرمز وحاول مرة أخرى.', v_student: 'منحت للطالب', v_course: 'الدورة', v_date: 'تاريخ الإصدار', v_hours: 'ساعات الدورة', v_cancelled: 'تاريخ الإلغاء', v_busy: 'جارٍ التحقق…',
       hero_title: 'تعلّم بلا حدود', hero_text: 'دورات لغات وتدريب مع مدرّسين مختصين، وكتب ترافقك بين الدروس.',
       cta_courses: 'استعرض الدورات', cta_books: 'تصفّح الكتب',
       lat_courses: 'الدورات', lat_teachers: 'المدرّسون', lat_books: 'الكتب', lat_how: 'كيف أسجّل', lat_portal: 'بوابة الطلبة', lat_contact: 'تواصل معنا',
@@ -198,7 +198,7 @@
         el('div', null, el('img', { src: 'assets/brand/logo-reverse.webp', alt: 'SkillBridge International', width: 720, height: 590, class: 'footlogo' })),
         el('div', null, el('h2', { text: t('sec_contact') }), info.length ? el('ul', { class: 'info' }, info) : el('p', { class: 'muted', text: '' })),
         el('div', null, el('h2', { text: t('about') }), el('p', { text: S['about_' + lang] || S.about_en || t('hero_text') }))),
-      el('div', { class: 'wrap legal' }, el('span', { text: '© ' + new Date().getFullYear() + ' ' + t('footer_rights') + ' · v2026-12-06' })));
+      el('div', { class: 'wrap legal' }, el('span', { text: '© ' + new Date().getFullYear() + ' ' + t('footer_rights') + ' · v2026-12-11' })));
   }
 
   function mount(active) {
