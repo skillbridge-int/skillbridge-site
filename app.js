@@ -41,20 +41,20 @@
       lang_switch: 'عربي', v1_t:'Specialist teachers', v1_p:'Teachers chosen for their subject, with profiles you can read before you enroll.', v2_t:'Live classes', v2_p:'Classes with fixed schedules and start dates, led by a named teacher.', v3_t:'Arabic and English', v3_p:'The whole site and the student portal work in both languages.', v4_t:'Easy payment', v4_p:'Bank transfer, e-wallet or at the center. Upload your receipt and we confirm it.', cta_t:'Ready to start learning?', cta_p:'Pick a course, choose your class and send your order in a few minutes.', why:'Why SkillBridge', phone: 'Phone', whatsapp: 'WhatsApp', email: 'Email', address: 'Address', about: 'About us'
     },
     ar: {
-      nav_courses: 'الدورات', nav_teachers: 'المدرّسون', nav_books: 'الكتب', nav_contact: 'تواصل معنا', nav_portal: 'بوابة الطلبة', nav_cart: 'السلة',
-      hero_title: 'تعلّم بلا حدود', hero_text: 'دورات لغات وتدريب مع مدرّسين مختصين، وكتب ترافقك بين الدروس.',
+      nav_courses: 'الدورات', nav_teachers: 'المعلّمون', nav_books: 'الكتب', nav_contact: 'تواصل معنا', nav_portal: 'بوابة الطلبة', nav_cart: 'السلة',
+      hero_title: 'تعلّم بلا حدود', hero_text: 'دورات لغات وتدريب مع معلّمين مختصين، وكتب ترافقك بين الدروس.',
       cta_courses: 'استعرض الدورات', cta_books: 'تصفّح الكتب',
-      lat_courses: 'الدورات', lat_teachers: 'المدرّسون', lat_books: 'الكتب', lat_how: 'كيف أسجّل', lat_portal: 'بوابة الطلبة', lat_contact: 'تواصل معنا',
-      sec_courses: 'الدورات', sec_teachers: 'مدرّسونا', sec_books: 'الكتب', sec_how: 'كيف تسجّل', sec_contact: 'تواصل معنا',
-      all_courses: 'كل الدورات', all_teachers: 'كل المدرّسين', all_books: 'كل الكتب',
+      lat_courses: 'الدورات', lat_teachers: 'المعلّمون', lat_books: 'الكتب', lat_how: 'كيف أسجّل', lat_portal: 'بوابة الطلبة', lat_contact: 'تواصل معنا',
+      sec_courses: 'الدورات', sec_teachers: 'معلّمونا', sec_books: 'الكتب', sec_how: 'كيف تسجّل', sec_contact: 'تواصل معنا',
+      all_courses: 'كل الدورات', all_teachers: 'كل المعلّمين', all_books: 'كل الكتب',
       sessions: 'حصة', minutes: 'دقيقة للحصة', details: 'التفاصيل', enroll: 'سجّل', add_cart: 'أضف إلى السلة', in_cart: 'في السلة',
       choose_class: 'اختر المجموعة', no_class: 'لا توجد مجموعة مفتوحة الآن. أرسل طلب التسجيل وسنضعك في أقرب مجموعة.',
-      class_any: 'ضعوني في أقرب مجموعة متاحة', starts: 'تبدأ', seats_left: 'مقاعد متبقية', full: 'مكتملة', taught_by: 'المدرّس',
+      class_any: 'ضعوني في أقرب مجموعة متاحة', starts: 'تبدأ', seats_left: 'مقاعد متبقية', full: 'مكتملة', taught_by: 'المعلّم',
       format_digital: 'نسخة PDF للتحميل', format_physical: 'نسخة مطبوعة', out_of_stock: 'غير متوفر', by: 'تأليف', qty: 'عدد النسخ',
       step1_t: 'اختر دورة أو كتابًا', step1_p: 'أضفه إلى السلة. وللدورات يمكنك اختيار المجموعة المناسبة لك.',
       step2_t: 'ادفع بالتحويل أو المحفظة', step2_p: 'حوّل المبلغ ثم ارفع صورة الإيصال. ويمكنك أيضًا الدفع في المركز.',
       step3_t: 'نؤكّد وتبدأ', step3_p: 'بعد مراجعة الدفع يصلك مقعدك ورمز بوابة الطلبة وروابط تحميل الكتب.',
-      empty_courses: 'ستظهر الدورات هنا قريبًا.', empty_teachers: 'ستظهر ملفات المدرّسين هنا قريبًا.', empty_books: 'ستظهر الكتب هنا قريبًا.',
+      empty_courses: 'ستظهر الدورات هنا قريبًا.', empty_teachers: 'ستظهر ملفات المعلّمين هنا قريبًا.', empty_books: 'ستظهر الكتب هنا قريبًا.',
       cart_title: 'طلبك', cart_empty: 'السلة فارغة.', cart_empty_cta: 'استعرض الدورات', remove: 'حذف', total: 'الإجمالي', delivery: 'التوصيل', subtotal: 'المشتريات',
       f_name: 'اسمك', f_student: 'اسم الطالب (إن كان مختلفًا عن اسمك)', f_phone: 'الهاتف / واتساب', f_email: 'البريد الإلكتروني (اختياري)', f_city: 'المدينة', f_address: 'عنوان التوصيل', f_notes: 'ملاحظات (اختياري)',
       pay_title: 'الدفع', pay_bank: 'تحويل مصرفي', pay_wallet: 'محفظة إلكترونية', pay_cash: 'الدفع في المركز', pay_bank_d: 'حوّل إلى هذا الحساب', pay_wallet_d: 'أرسل إلى هذه المحفظة',
@@ -68,7 +68,7 @@
       upload_receipt: 'ارفع الإيصال', downloads: 'ملفات التحميل', download: 'تحميل', portal_code: 'رمز بوابة الطلبة', portal_code_d: 'استخدم هذا الرمز لإنشاء حساب الطالب ومتابعة الدروس والمهام.',
       portal_open: 'افتح بوابة الطلبة', note_from_us: 'ملاحظة من جسر المهارة', order_not_found: 'لم نجد هذا الطلب. تحقق من الرابط الذي وصلك.',
       my_orders: 'افتح طلبي', footer_rights: 'جسر المهارة الدولية', pay_note: 'الدفع', loading: 'جارٍ التحميل…',
-      lang_switch: 'English', v1_t:'مدرّسون مختصون', v1_p:'مدرّسون مختارون لتخصصهم، مع ملفات تعريفية تقرؤها قبل التسجيل.', v2_t:'حصص مباشرة', v2_p:'مجموعات بمواعيد وتواريخ بدء محددة ومدرّس معروف لكل مجموعة.', v3_t:'عربي وإنجليزي', v3_p:'الموقع كله وبوابة الطلبة يعملان باللغتين.', v4_t:'دفع سهل', v4_p:'تحويل مصرفي أو محفظة إلكترونية أو في المركز. ارفع الإيصال ونؤكد لك.', cta_t:'جاهز لتبدأ التعلّم؟', cta_p:'اختر الدورة والمجموعة وأرسل طلبك في دقائق.', why:'لماذا جسر المهارة', phone: 'الهاتف', whatsapp: 'واتساب', email: 'البريد', address: 'العنوان', about: 'من نحن'
+      lang_switch: 'English', v1_t:'معلّمون مختصون', v1_p:'معلّمون مختارون لتخصصهم، مع ملفات تعريفية تقرؤها قبل التسجيل.', v2_t:'حصص مباشرة', v2_p:'مجموعات بمواعيد وتواريخ بدء محددة ومعلّم معروف لكل مجموعة.', v3_t:'عربي وإنجليزي', v3_p:'الموقع كله وبوابة الطلبة يعملان باللغتين.', v4_t:'دفع سهل', v4_p:'تحويل مصرفي أو محفظة إلكترونية أو في المركز. ارفع الإيصال ونؤكد لك.', cta_t:'جاهز لتبدأ التعلّم؟', cta_p:'اختر الدورة والمجموعة وأرسل طلبك في دقائق.', why:'لماذا جسر المهارة', phone: 'الهاتف', whatsapp: 'واتساب', email: 'البريد', address: 'العنوان', about: 'من نحن'
     }
   };
 
@@ -172,7 +172,7 @@
     var btn = el('button', { class: 'menu', type: 'button', 'aria-label': 'Menu', 'aria-expanded': 'false', onclick: function (e) { var o = nav.classList.toggle('open'); e.currentTarget.setAttribute('aria-expanded', o ? 'true' : 'false'); } },
       el('span'), el('span'), el('span'));
     return el('header', { class: 'top' },
-      el('div', { class: 'util' }, el('div', { class: 'wrap' }, el('span', { text: lang === 'ar' ? 'دورات • مدرّسون • كتب' : 'Courses • Teachers • Books' }), el('span', { class: 'utilr', id: 'utilr' }))),
+      el('div', { class: 'util' }, el('div', { class: 'wrap' }, el('span', { text: lang === 'ar' ? 'دورات • معلّمون • كتب' : 'Courses • Teachers • Books' }), el('span', { class: 'utilr', id: 'utilr' }))),
       el('div', { class: 'wrap bar' },
         el('a', { class: 'brand', href: 'index.html', 'aria-label': 'SkillBridge International' },
           el('img', { src: 'assets/brand/mark-reverse.webp', alt: '', width: 480, height: 266 }),
