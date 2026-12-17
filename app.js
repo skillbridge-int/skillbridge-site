@@ -37,7 +37,7 @@
       st_confirmed_d: 'Thank you. Your order is confirmed.', st_rejected_d: 'We could not confirm the payment. Please upload a clearer receipt or contact us.', st_cancelled_d: 'This order was cancelled.',
       upload_receipt: 'Upload receipt', downloads: 'Your downloads', download: 'Download', portal_code: 'Student portal code', portal_code_d: 'Use this code to create the student account and follow classes and tasks.',
       portal_open: 'Open the student portal', note_from_us: 'Note from SkillBridge', order_not_found: 'We could not find this order. Check the link you were given.',
-      my_orders: 'Open my order', footer_rights: 'SkillBridge International', pay_note: 'Payment', loading: 'Loading…',
+      my_orders: 'Open my order', footer_rights: 'SkillBridge International', legal_id: 'SkillBridge Training and Consulting LLC · Commercial Register No. 05010202549134 · Tripoli, Libya · +218 92 660 1818', pay_note: 'Payment', loading: 'Loading…',
       lang_switch: 'عربي', v1_t:'Specialist teachers', v1_p:'Teachers chosen for their subject, with profiles you can read before you enroll.', v2_t:'Live classes', v2_p:'Classes with fixed schedules and start dates, led by a named teacher.', v3_t:'Arabic and English', v3_p:'The whole site and the student portal work in both languages.', v4_t:'Easy payment', v4_p:'Bank transfer, e-wallet or at the center. Upload your receipt and we confirm it.', cta_t:'Ready to start learning?', cta_p:'Pick a course, choose your class and send your order in a few minutes.', why:'Why SkillBridge', phone: 'Phone', whatsapp: 'WhatsApp', email: 'Email', address: 'Address', about: 'About us'
     },
     ar: {
@@ -67,7 +67,7 @@
       st_confirmed_d: 'شكرًا لك. تم تأكيد طلبك.', st_rejected_d: 'لم نتمكن من تأكيد الدفع. ارفع إيصالًا أوضح أو تواصل معنا.', st_cancelled_d: 'تم إلغاء هذا الطلب.',
       upload_receipt: 'ارفع الإيصال', downloads: 'ملفات التحميل', download: 'تحميل', portal_code: 'رمز بوابة الطلبة', portal_code_d: 'استخدم هذا الرمز لإنشاء حساب الطالب ومتابعة الدروس والمهام.',
       portal_open: 'افتح بوابة الطلبة', note_from_us: 'ملاحظة من جسر المهارة', order_not_found: 'لم نجد هذا الطلب. تحقق من الرابط الذي وصلك.',
-      my_orders: 'افتح طلبي', footer_rights: 'جسر المهارة الدولية', pay_note: 'الدفع', loading: 'جارٍ التحميل…',
+      my_orders: 'افتح طلبي', footer_rights: 'جسر المهارة الدولية', legal_id: 'شركة جسر المهارة للتدريب والاستشارات ذ.م.م · سجل تجاري رقم 05010202549134 · طرابلس، ليبيا · ⁦+218 92 660 1818⁩', pay_note: 'الدفع', loading: 'جارٍ التحميل…',
       lang_switch: 'English', v1_t:'معلّمون مختصون', v1_p:'معلّمون مختارون لتخصصهم، مع ملفات تعريفية تقرؤها قبل التسجيل.', v2_t:'حصص مباشرة', v2_p:'مجموعات بمواعيد وتواريخ بدء محددة ومعلّم معروف لكل مجموعة.', v3_t:'عربي وإنجليزي', v3_p:'الموقع كله وبوابة الطلبة يعملان باللغتين.', v4_t:'دفع سهل', v4_p:'تحويل مصرفي أو محفظة إلكترونية أو في المركز. ارفع الإيصال ونؤكد لك.', cta_t:'جاهز لتبدأ التعلّم؟', cta_p:'اختر الدورة والمجموعة وأرسل طلبك في دقائق.', why:'لماذا جسر المهارة', phone: 'الهاتف', whatsapp: 'واتساب', email: 'البريد', address: 'العنوان', about: 'من نحن'
     }
   };
@@ -196,7 +196,9 @@
         el('div', null, el('img', { src: 'assets/brand/logo-reverse.webp', alt: 'SkillBridge International', width: 720, height: 590, class: 'footlogo' })),
         el('div', null, el('h2', { text: t('sec_contact') }), info.length ? el('ul', { class: 'info' }, info) : el('p', { class: 'muted', text: '' })),
         el('div', null, el('h2', { text: t('about') }), el('p', { text: S['about_' + lang] || S.about_en || t('hero_text') }))),
-      el('div', { class: 'wrap legal' }, el('span', { text: '© ' + new Date().getFullYear() + ' ' + t('footer_rights') })));
+      el('div', { class: 'wrap legal' },
+        el('p', { class: 'legalid', text: t('legal_id') }),
+        el('span', { text: '© ' + new Date().getFullYear() + ' ' + t('footer_rights') })));
   }
 
   function mount(active) {
