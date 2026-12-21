@@ -9,7 +9,7 @@
 <link rel="preload" href="assets/fonts/plex-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/plex-arabic-700.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="theme-color" content="#12284a">
-<link rel="stylesheet" href="assets/site.css?v=20261217">
+<link rel="stylesheet" href="assets/site.css?v=20261222">
 </head>
 <body>
 <div id="hdr"></div>
@@ -21,7 +21,8 @@
   <img class="hlogo" src="assets/brand/mark-reverse.webp" alt="SkillBridge International" width="480" height="266">
 </div><svg class="hero-wave" viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 46V20C200 -6 400 40 650 22S1050 0 1200 18V46z" fill="#f7f9fc"/></svg></section>
 <div class="wrap"><ul class="quick" id="lat"></ul></div>
-<section class="sec" style="padding-top:48px"><div class="wrap"><div class="sechead"><h2 data-i18n="sec_courses"></h2><a href="courses.html" data-i18n="all_courses"></a></div><div id="courses"></div></div></section>
+<section class="sec" id="video" style="padding-top:48px"><div class="wrap"><div class="sechead"><h2 id="vid_h"></h2><a id="vid_yt" href="https://www.youtube.com/@SkillBridgeInternational" target="_blank" rel="noopener"></a></div><div class="vid" id="vid"></div></div></section>
+<section class="sec" style="padding-top:0"><div class="wrap"><div class="sechead"><h2 data-i18n="sec_courses"></h2><a href="courses.html" data-i18n="all_courses"></a></div><div id="courses"></div></div></section>
 <section class="sec alt"><div class="wrap"><h2 data-i18n="why" style="margin-bottom:24px"></h2><div class="why" id="why"></div></div></section>
 <section class="sec"><div class="wrap"><h2 data-i18n="sec_how" style="margin-bottom:18px"></h2>
 <ol class="steps"><li><h3 data-i18n="step1_t"></h3><p data-i18n="step1_p"></p></li><li><h3 data-i18n="step2_t"></h3><p data-i18n="step2_p"></p></li><li><h3 data-i18n="step3_t"></h3><p data-i18n="step3_p"></p></li></ol></div></section>
@@ -36,6 +37,16 @@
 <script src="assets/pages.js?v=20261212"></script>
 <script>
 SB.mount('');
+(function(){ /* intro video: local cover until play, then YouTube's privacy-enhanced player */
+  var ar=document.documentElement.lang==='ar', id=ar?'JmMbkJ4x7Vg':'06Xm3sRL_Ws', box=document.getElementById('vid');
+  document.getElementById('vid_h').textContent=ar?'فيديو تعريفي بالمركز':'Introductory video';
+  document.getElementById('vid_yt').textContent=ar?'قناتنا على يوتيوب':'Our YouTube channel';
+  var b=document.createElement('button'); b.type='button'; b.setAttribute('aria-label',ar?'تشغيل الفيديو التعريفي':'Play the introductory video');
+  b.innerHTML='<img src="assets/video/promo-'+(ar?'ar':'en')+'.webp" alt="" width="1280" height="720" loading="lazy"><span class="bar"><span class="pl"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span>'+(ar?'شاهد الفيديو · 2:01':'Watch the video · 2:02')+'</span></span>';
+  b.onclick=function(){ var f=document.createElement('iframe'); f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&modestbranding=1'; f.title=ar?'فيديو SkillBridge International التعريفي':'SkillBridge International introductory video';
+    f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen=true; box.replaceChildren(f); };
+  box.appendChild(b);
+})();
 var L=document.getElementById('lat');
 [['courses.html','lat_courses','courses'],['team.html','lat_team','teachers'],['books.html','lat_books','books'],['#how','lat_how','how'],[SB.CFG.PORTAL,'lat_portal','portal'],['#contact','lat_contact','contact']].forEach(function(x){
   L.appendChild(SB.el('li',null,SB.el('a',{href:x[0]},SB.icon(x[2],26),SB.el('span',{text:SB.t(x[1])}))));});

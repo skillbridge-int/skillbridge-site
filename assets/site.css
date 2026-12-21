@@ -357,3 +357,12 @@ label.f{color:#fff}
 .vres,.vres b{color:#10264d}.vres.good h2{color:#166534}.vres.bad h2{color:#991b1b}
 #vf label{display:grid;gap:6px;color:#fff}
 #vf input{width:100%;padding:12px 14px;border-radius:10px;border:1px solid #9fb8d8;font:inherit;font-size:1rem;background:#fff;color:#10264d;letter-spacing:.04em}
+
+/* intro video (home) */
+.vid{max-width:960px;margin-inline:auto;border-radius:var(--r);overflow:hidden;background:var(--navy);box-shadow:0 10px 30px rgba(18,40,74,.18)}
+.vid button{all:unset;cursor:pointer;display:block;width:100%}
+.vid img,.vid iframe{display:block;width:100%;aspect-ratio:16/9;height:auto;border:0;object-fit:cover}
+.vid .bar{display:flex;align-items:center;justify-content:center;gap:12px;padding:12px 16px;color:#fff;font-weight:600}
+.vid .pl{width:40px;height:40px;border-radius:50%;background:var(--saffron);color:var(--navy);display:grid;place-items:center;transition:transform .2s}
+.vid button:hover .pl,.vid button:focus-visible .pl{transform:scale(1.1)}
+.vid button:focus-visible{outline:3px solid var(--saffron);outline-offset:-3px}
