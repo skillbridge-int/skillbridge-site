@@ -9,7 +9,7 @@
 <link rel="preload" href="assets/fonts/plex-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/plex-arabic-700.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="theme-color" content="#12284a">
-<link rel="stylesheet" href="assets/site.css?v=20261222b">
+<link rel="stylesheet" href="assets/site.css?v=20261222c">
 </head>
 <body>
 <div id="hdr"></div>
@@ -26,7 +26,7 @@
 <section class="sec alt"><div class="wrap"><h2 data-i18n="why" style="margin-bottom:24px"></h2><div class="why" id="why"></div></div></section>
 <section class="sec"><div class="wrap"><h2 data-i18n="sec_how" style="margin-bottom:18px"></h2>
 <ol class="steps"><li><h3 data-i18n="step1_t"></h3><p data-i18n="step1_p"></p></li><li><h3 data-i18n="step2_t"></h3><p data-i18n="step2_p"></p></li><li><h3 data-i18n="step3_t"></h3><p data-i18n="step3_p"></p></li></ol></div></section>
-<section class="sec alt" id="learners"><div class="wrap"><div class="lrn"><div class="lrn-t"><h2 id="lrn_h"></h2><p id="lrn_p"></p><ul class="lrn-n" id="lrn_n"></ul><p class="lrn-note" id="lrn_note"></p></div><div class="vid vid-v" id="lrn_v"></div></div></div></section>
+<section class="sec alt" id="learners"><div class="wrap"><div class="lrn"><div class="lrn-t"><h2 id="lrn_h"></h2><p id="lrn_p"></p><ul class="lrn-n" id="lrn_n"></ul><p class="lrn-note" id="lrn_note"></p></div><div class="vid vid-v" id="lrn_v"></div></div><figure class="lrn-c" id="lrn_c"></figure></div></section>
 <section class="sec" id="team"><div class="wrap"><div class="sechead"><h2 data-i18n="sec_team"></h2><a href="team.html" data-i18n="all_team"></a></div>
 <div class="tsplit"><div><h3 class="sub" data-i18n="sec_mgmt"></h3><div id="mgmt"></div></div><div><h3 class="sub" data-i18n="sec_teach"></h3><div id="teachers"></div></div></div></div></section>
 <section class="sec alt"><div class="wrap"><div class="sechead"><h2 data-i18n="sec_books"></h2><a href="books.html" data-i18n="all_books"></a></div><div id="books"></div></div></section>
@@ -59,6 +59,11 @@ SB.mount('');
   document.getElementById('lrn_note').textContent=ar?'':'The video is in Arabic.';
   player(document.getElementById('lrn_v'), 'KuNOqjhGKMw', 'assets/video/register-ar.webp', 640, 800,
     ar?'شاهد «سجلّ الحضور» · 0:59':'Watch the register · 0:59', ar?'سجلّ الحضور: 134 متعلّمًا من 21 مدينة ليبية':'The register: 134 learners from 21 Libyan cities');
+  (function(){ var g=ar?'ar':'en', f=document.getElementById('lrn_c'), p=document.createElement('picture'), so=document.createElement('source'), im=document.createElement('img');
+    so.media='(max-width:700px)'; so.srcset='assets/video/growth-'+g+'-m.webp'; so.width=1080; so.height=1260;
+    im.src='assets/video/growth-'+g+'.webp'; im.width=1600; im.height=1000; im.loading='lazy'; im.decoding='async';
+    im.alt=ar?'رسم بياني لنموّ عدد طلاب SkillBridge International: من أول تسجيل في 29 مايو 2025 إلى 50 طالبًا في 1 نوفمبر 2025، و100 طالب في 27 مارس 2026، و134 طالبًا في 16 ديسمبر 2026؛ وسُجّل 40 طالبًا في يناير 2026 وحده.':'Chart of SkillBridge International learner growth: from the first registration on 29 May 2025 to 50 learners on 1 Nov 2025, 100 on 27 Mar 2026 and 134 on 16 Dec 2026, including 40 registrations in January 2026 alone.';
+    p.append(so,im); f.appendChild(p); })();
 })();
 var L=document.getElementById('lat');
 [['courses.html','lat_courses','courses'],['team.html','lat_team','teachers'],['books.html','lat_books','books'],['#how','lat_how','how'],[SB.CFG.PORTAL,'lat_portal','portal'],['#contact','lat_contact','contact']].forEach(function(x){
