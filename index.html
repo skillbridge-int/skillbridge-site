@@ -9,7 +9,8 @@
 <link rel="preload" href="assets/fonts/plex-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/plex-arabic-700.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="theme-color" content="#12284a">
-<link rel="stylesheet" href="assets/site.css?v=20261222c">
+<link rel="stylesheet" href="assets/site.css?v=20261229s1">
+<link rel="stylesheet" href="assets/catalogue.css?v=20261229s1">
 </head>
 <body>
 <div id="hdr"></div>
@@ -34,8 +35,9 @@
 <section class="sec" style="padding-top:0"><div class="wrap"><div class="cta"><div><h2 data-i18n="cta_t"></h2><p data-i18n="cta_p"></p></div><a class="btn" href="courses.html" data-i18n="cta_courses"></a></div></div></section>
 </main>
 <div id="ftr"></div>
-<script src="assets/app.js?v=20261217"></script>
+<script src="assets/app.js?v=20261229s1"></script>
 <script src="assets/pages.js?v=20261212"></script>
+<script src="assets/catalogue.js?v=20261229s1"></script>
 <script>
 SB.mount('');
 (function(){ /* videos: local cover until play, then YouTube's privacy-enhanced player */
@@ -70,7 +72,7 @@ var L=document.getElementById('lat');
   L.appendChild(SB.el('li',null,SB.el('a',{href:x[0]},SB.icon(x[2],26),SB.el('span',{text:SB.t(x[1])}))));});
 [['teachers','v1'],['live','v2'],['lang','v3'],['pay','v4']].forEach(function(x){document.getElementById('why').appendChild(SB.el('div',null,SB.icon(x[0],28),SB.el('h3',{text:SB.t(x[1]+'_t')}),SB.el('p',{text:SB.t(x[1]+'_p')})));});
 document.querySelector('.steps').parentNode.parentNode.id='how';
-SBPages.loadCourses(document.getElementById('courses'),4);
+SBCatalogue.strip(document.getElementById('courses'));
 SBPages.loadTeam(document.getElementById('mgmt'),4);
 SBPages.loadTeachers(document.getElementById('teachers'),4,true);
 SBPages.loadBooks(document.getElementById('books'),4);

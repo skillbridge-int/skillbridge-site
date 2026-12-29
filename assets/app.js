@@ -11,7 +11,7 @@
   /* ---------------------------------------------------------------- words */
   var T = {
     en: {
-      nav_courses: 'Courses', nav_teachers: 'Teachers', nav_team: 'Our team', lat_team: 'Our team', sec_team: 'Our team', sec_mgmt: 'Management', sec_teach: 'Teachers', all_team: 'Meet the full team', empty_team: 'Team profiles will appear here soon.', nav_books: 'Books', nav_contact: 'Contact', nav_portal: 'Student portal', nav_cart: 'Cart', v_title: 'Verify a certificate', v_intro: 'Enter the reference number and the verification code printed on the certificate, or scan its QR code.', v_ref: 'Reference number', v_code: 'Verification code', v_btn: 'Verify', v_ok: 'This certificate is genuine', v_revoked: 'This certificate has been cancelled', v_nf: 'No certificate matches these details. Check the reference and the code and try again.', v_student: 'Awarded to', v_course: 'Course', v_date: 'Issued on', v_hours: 'Course hours', v_type: 'Certificate type', v_participation: 'Statement of Attendance', v_completion: 'Certificate of completion', v_cancelled: 'Cancelled on', v_busy: 'Checking…',
+      back: 'Back', crumbs: 'You are here', nav_register: 'Register', nav_courses: 'Courses', nav_teachers: 'Teachers', nav_team: 'Our team', lat_team: 'Our team', sec_team: 'Our team', sec_mgmt: 'Management', sec_teach: 'Teachers', all_team: 'Meet the full team', empty_team: 'Team profiles will appear here soon.', nav_books: 'Books', nav_contact: 'Contact', nav_portal: 'Student portal', nav_cart: 'Cart', v_title: 'Verify a certificate', v_intro: 'Enter the reference number and the verification code printed on the certificate, or scan its QR code.', v_ref: 'Reference number', v_code: 'Verification code', v_btn: 'Verify', v_ok: 'This certificate is genuine', v_revoked: 'This certificate has been cancelled', v_nf: 'No certificate matches these details. Check the reference and the code and try again.', v_student: 'Awarded to', v_course: 'Course', v_date: 'Issued on', v_hours: 'Course hours', v_type: 'Certificate type', v_participation: 'Statement of Attendance', v_completion: 'Certificate of completion', v_cancelled: 'Cancelled on', v_busy: 'Checking…',
       hero_title: 'Learn without borders', hero_text: 'Language courses and training with specialist teachers, and books that keep you going between lessons.',
       cta_courses: 'See courses', cta_books: 'Browse books',
       lat_courses: 'Courses', lat_teachers: 'Teachers', lat_books: 'Books', lat_how: 'How to enroll', lat_portal: 'Student portal', lat_contact: 'Contact us',
@@ -21,7 +21,7 @@
       choose_class: 'Choose a class', no_class: 'No class is open yet. Send an enrollment request and we will place you in the next one.',
       class_any: 'Place me in the next available class', starts: 'Starts', in_progress: 'In progress, you can still join', grp_local: 'Courses with Libyan teachers', grp_foreign: 'Courses with international teachers', grpt_local: 'Libyan teachers', grpt_foreign: 'International teachers', seats_left: 'seats left', full: 'Full', taught_by: 'Taught by',
       format_digital: 'PDF download', format_physical: 'Printed copy', out_of_stock: 'Out of stock', by: 'by', qty: 'Copies',
-      step1_t: 'Pick a course or a book', step1_p: 'Add it to your cart. For a course you can choose the class that suits you.',
+      step1_t: 'Pick a course or a book', step1_p: 'For a course, send the registration form. For a book, add it to your cart.',
       step2_t: 'Pay by transfer or wallet', step2_p: 'Send the amount, then upload a photo of the receipt. You can also pay in person at the center.',
       step3_t: 'We confirm and you start', step3_p: 'After we check the payment you get your place, a code for the student portal, and book downloads.',
       empty_courses: 'Courses will appear here soon.', empty_teachers: 'Teacher profiles will appear here soon.', empty_books: 'Books will appear here soon.',
@@ -38,10 +38,10 @@
       upload_receipt: 'Upload receipt', downloads: 'Your downloads', download: 'Download', portal_code: 'Student portal code', portal_code_d: 'Use this code to create the student account and follow classes and tasks.',
       portal_open: 'Open the student portal', note_from_us: 'Note from SkillBridge', order_not_found: 'We could not find this order. Check the link you were given.',
       my_orders: 'Open my order', footer_rights: 'SkillBridge International', pay_note: 'Payment', loading: 'Loading…',
-      lang_switch: 'عربي', v1_t:'Specialist teachers', v1_p:'Teachers chosen for their subject, with profiles you can read before you enroll.', v2_t:'Live classes', v2_p:'Classes with fixed schedules and start dates, led by a named teacher.', v3_t:'Arabic and English', v3_p:'The whole site and the student portal work in both languages.', v4_t:'Easy payment', v4_p:'Bank transfer, e-wallet or at the center. Upload your receipt and we confirm it.', cta_t:'Ready to start learning?', cta_p:'Pick a course, choose your class and send your order in a few minutes.', why:'Why SkillBridge', phone: 'Phone', whatsapp: 'WhatsApp', email: 'Email', address: 'Address', about: 'About us'
+      lang_switch: 'عربي', v1_t:'Specialist teachers', v1_p:'Teachers chosen for their subject, with profiles you can read before you enroll.', v2_t:'Live classes', v2_p:'Classes with fixed schedules and start dates, led by a named teacher.', v3_t:'Arabic and English', v3_p:'The whole site and the student portal work in both languages.', v4_t:'Easy payment', v4_p:'Bank transfer, e-wallet or at the center. Upload your receipt and we confirm it.', cta_t:'Ready to start learning?', cta_p:'See the levels and prices, then send the registration form in a few minutes.', why:'Why SkillBridge', phone: 'Phone', whatsapp: 'WhatsApp', email: 'Email', address: 'Address', about: 'About us'
     },
     ar: {
-      nav_courses: 'الدورات', nav_teachers: 'المعلّمون', nav_team: 'فريقنا', lat_team: 'فريقنا', sec_team: 'فريقنا', sec_mgmt: 'الإدارة', sec_teach: 'المعلّمون', all_team: 'تعرّف على الفريق كاملًا', empty_team: 'ستظهر ملفات الفريق هنا قريبًا.', nav_books: 'الكتب', nav_contact: 'تواصل معنا', nav_portal: 'بوابة الطلبة', nav_cart: 'السلة', v_title: 'التحقق من شهادة', v_intro: 'أدخل رقم الشهادة ورمز التحقق المطبوعين عليها، أو امسح رمز QR.', v_ref: 'رقم الشهادة', v_code: 'رمز التحقق', v_btn: 'تحقق', v_ok: 'هذه الشهادة صحيحة', v_revoked: 'هذه الشهادة ملغاة', v_nf: 'لا توجد شهادة مطابقة لهذه البيانات. تأكد من الرقم والرمز وحاول مرة أخرى.', v_student: 'منحت للطالب', v_course: 'الدورة', v_date: 'تاريخ الإصدار', v_hours: 'ساعات الدورة', v_type: 'نوع الشهادة', v_participation: 'إفادة حضور', v_completion: 'شهادة إتمام', v_cancelled: 'تاريخ الإلغاء', v_busy: 'جارٍ التحقق…',
+      back: 'رجوع', crumbs: 'موقعك في الموقع', nav_register: 'سجّل الآن', nav_courses: 'الدورات', nav_teachers: 'المعلّمون', nav_team: 'فريقنا', lat_team: 'فريقنا', sec_team: 'فريقنا', sec_mgmt: 'الإدارة', sec_teach: 'المعلّمون', all_team: 'تعرّف على الفريق كاملًا', empty_team: 'ستظهر ملفات الفريق هنا قريبًا.', nav_books: 'الكتب', nav_contact: 'تواصل معنا', nav_portal: 'بوابة الطلبة', nav_cart: 'السلة', v_title: 'التحقق من شهادة', v_intro: 'أدخل رقم الشهادة ورمز التحقق المطبوعين عليها، أو امسح رمز QR.', v_ref: 'رقم الشهادة', v_code: 'رمز التحقق', v_btn: 'تحقق', v_ok: 'هذه الشهادة صحيحة', v_revoked: 'هذه الشهادة ملغاة', v_nf: 'لا توجد شهادة مطابقة لهذه البيانات. تأكد من الرقم والرمز وحاول مرة أخرى.', v_student: 'منحت للطالب', v_course: 'الدورة', v_date: 'تاريخ الإصدار', v_hours: 'ساعات الدورة', v_type: 'نوع الشهادة', v_participation: 'إفادة حضور', v_completion: 'شهادة إتمام', v_cancelled: 'تاريخ الإلغاء', v_busy: 'جارٍ التحقق…',
       hero_title: 'تعلّم بلا حدود', hero_text: 'دورات لغات وتدريب مع معلّمين مختصين، وكتب ترافقك بين الدروس.',
       cta_courses: 'استعرض الدورات', cta_books: 'تصفّح الكتب',
       lat_courses: 'الدورات', lat_teachers: 'المعلّمون', lat_books: 'الكتب', lat_how: 'كيف أسجّل', lat_portal: 'بوابة الطلبة', lat_contact: 'تواصل معنا',
@@ -51,7 +51,7 @@
       choose_class: 'اختر المجموعة', no_class: 'لا توجد مجموعة مفتوحة الآن. أرسل طلب التسجيل وسنضعك في أقرب مجموعة.',
       class_any: 'ضعوني في أقرب مجموعة متاحة', starts: 'تبدأ', in_progress: 'جارية حاليًا، ويمكنك الانضمام', grp_local: 'دورات مع معلّمين ليبيين', grp_foreign: 'دورات مع معلّمين دوليين', grpt_local: 'المعلّمون الليبيون', grpt_foreign: 'المعلّمون الدوليون', seats_left: 'مقاعد متبقية', full: 'مكتملة', taught_by: 'المعلّم',
       format_digital: 'نسخة PDF للتحميل', format_physical: 'نسخة مطبوعة', out_of_stock: 'غير متوفر', by: 'تأليف', qty: 'عدد النسخ',
-      step1_t: 'اختر دورة أو كتابًا', step1_p: 'أضفه إلى السلة. وللدورات يمكنك اختيار المجموعة المناسبة لك.',
+      step1_t: 'اختر دورة أو كتابًا', step1_p: 'للدورة أرسل نموذج التسجيل، وللكتاب أضفه إلى السلة.',
       step2_t: 'ادفع بالتحويل أو المحفظة', step2_p: 'حوّل المبلغ ثم ارفع صورة الإيصال. ويمكنك أيضًا الدفع في المركز.',
       step3_t: 'نؤكّد وتبدأ', step3_p: 'بعد مراجعة الدفع يصلك مقعدك ورمز بوابة الطلبة وروابط تحميل الكتب.',
       empty_courses: 'ستظهر الدورات هنا قريبًا.', empty_teachers: 'ستظهر ملفات المعلّمين هنا قريبًا.', empty_books: 'ستظهر الكتب هنا قريبًا.',
@@ -68,7 +68,7 @@
       upload_receipt: 'ارفع الإيصال', downloads: 'ملفات التحميل', download: 'تحميل', portal_code: 'رمز بوابة الطلبة', portal_code_d: 'استخدم هذا الرمز لإنشاء حساب الطالب ومتابعة الدروس والمهام.',
       portal_open: 'افتح بوابة الطلبة', note_from_us: 'ملاحظة من جسر المهارة', order_not_found: 'لم نجد هذا الطلب. تحقق من الرابط الذي وصلك.',
       my_orders: 'افتح طلبي', footer_rights: 'جسر المهارة الدولية', pay_note: 'الدفع', loading: 'جارٍ التحميل…',
-      lang_switch: 'English', v1_t:'معلّمون مختصون', v1_p:'معلّمون مختارون لتخصصهم، مع ملفات تعريفية تقرؤها قبل التسجيل.', v2_t:'حصص مباشرة', v2_p:'مجموعات بمواعيد وتواريخ بدء محددة ومعلّم معروف لكل مجموعة.', v3_t:'عربي وإنجليزي', v3_p:'الموقع كله وبوابة الطلبة يعملان باللغتين.', v4_t:'دفع سهل', v4_p:'تحويل مصرفي أو محفظة إلكترونية أو في المركز. ارفع الإيصال ونؤكد لك.', cta_t:'جاهز لتبدأ التعلّم؟', cta_p:'اختر الدورة والمجموعة وأرسل طلبك في دقائق.', why:'لماذا جسر المهارة', phone: 'الهاتف', whatsapp: 'واتساب', email: 'البريد', address: 'العنوان', about: 'من نحن'
+      lang_switch: 'English', v1_t:'معلّمون مختصون', v1_p:'معلّمون مختارون لتخصصهم، مع ملفات تعريفية تقرؤها قبل التسجيل.', v2_t:'حصص مباشرة', v2_p:'مجموعات بمواعيد وتواريخ بدء محددة ومعلّم معروف لكل مجموعة.', v3_t:'عربي وإنجليزي', v3_p:'الموقع كله وبوابة الطلبة يعملان باللغتين.', v4_t:'دفع سهل', v4_p:'تحويل مصرفي أو محفظة إلكترونية أو في المركز. ارفع الإيصال ونؤكد لك.', cta_t:'جاهز لتبدأ التعلّم؟', cta_p:'تعرّف على المستويات والأسعار، ثم أرسل نموذج التسجيل في دقائق.', why:'لماذا جسر المهارة', phone: 'الهاتف', whatsapp: 'واتساب', email: 'البريد', address: 'العنوان', about: 'من نحن'
     }
   };
 
@@ -165,6 +165,29 @@
   /* ---------------------------------------------------------------- shared pieces */
   function initials(s) { return String(s || '?').trim().split(/\s+/).slice(0, 2).map(function (w) { return w.charAt(0); }).join('').toUpperCase(); }
 
+  /* WhatsApp links need the number without + or leading zeros */
+  function waNumber(v) { return String(v || '').replace(/[^0-9]/g, '').replace(/^00/, ''); }
+  function waLink(msg) { return settings().then(function (S) { var n = waNumber(S.whatsapp); return n ? 'https://wa.me/' + n + (msg ? '?text=' + encodeURIComponent(msg) : '') : null; }); }
+  function phoneText(v) { var n = waNumber(v), m = /^218(\d\d)(\d{3})(\d{4})$/.exec(n); return m ? '+218 ' + m[1] + ' ' + m[2] + ' ' + m[3] : n ? '+' + n : ''; }
+
+  /* ---------------------------------------------------------------- Back button, on every page except the home page */
+  var BACK_TO = { 'checkout.html': 'courses.html', 'course.html': 'courses.html', 'register.html': 'courses.html' };
+  function backBar(o) {
+    var page = location.pathname.split('/').pop() || 'index.html';
+    if (page === 'index.html') return null;
+    o = o || {};
+    var a = el('a', { href: BACK_TO[page] || 'index.html', class: 'backbtn', onclick: function (e) {
+      if (o.onBack && o.onBack()) { e.preventDefault(); return; }
+      var from = ''; try { from = new URL(document.referrer).origin; } catch (x) {}
+      if (page !== 'order.html' && from === location.origin && history.length > 1) { e.preventDefault(); history.back(); }
+    } });
+    a.innerHTML = '<svg viewBox="0 0 26 18" width="26" height="18" aria-hidden="true"><path d="M24 9.4C17 8.3 10 9.6 3 9M10.4 2C8 4.6 5.6 7 2.6 9c3 1.7 5.6 4 7.6 7"/></svg>';
+    a.appendChild(el('span', { text: t('back') }));
+    var nav = o.crumbs ? el('nav', { class: 'crumbs', 'aria-label': t('crumbs') }, o.crumbs.map(function (c, i) { return [i ? el('span', { 'aria-hidden': 'true', text: '/' }) : null, c[1] ? el('a', { href: c[1], text: c[0] }) : el('b', { id: 'crumb', 'aria-current': 'page', text: c[0] })]; })) : null;
+    return el('div', { class: 'backbar' + (o.crumbs ? ' clear' : '') }, el('div', { class: 'wrap' }, a, nav));
+  }
+  function crumb(text) { var c = $('#crumb'); if (c) c.textContent = text; }
+
   function header(active) {
     var links = [['index.html#courses', 'nav_courses', 'courses'], ['team.html', 'nav_team', 'teachers'], ['books.html', 'nav_books', 'books'], ['index.html#contact', 'nav_contact', 'contact']];
     links[0][0] = 'courses.html';
@@ -181,16 +204,17 @@
           el('span', { class: 'bname' }, el('b', { text: lang === 'ar' ? 'جسر المهارة' : 'SkillBridge' }), el('small', { text: lang === 'ar' ? 'SkillBridge International' : 'International' }))),
         nav,
         el('div', { class: 'tools' },
+          el('a', { class: 'regbtn', href: 'register.html', 'aria-current': active === 'register' ? 'page' : null, text: t('nav_register') }),
           el('button', { class: 'langbtn', type: 'button', onclick: function () { setLang(lang === 'ar' ? 'en' : 'ar'); }, text: t('lang_switch') }),
           el('a', { class: 'cartbtn', href: 'checkout.html', 'aria-label': t('nav_cart') }, el('svg', { viewBox: '0 0 24 24', width: 22, height: 22, fill: 'none', stroke: 'currentColor', 'stroke-width': 1.8, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true' }, el('path', { d: 'M3 4h2l2.4 11h10.2L20 7H6.2' }), el('circle', { cx: 9, cy: 19, r: 1.3 }), el('circle', { cx: 17, cy: 19, r: 1.3 })), el('i', { 'data-cart-count': '', hidden: true })),
           btn)));
   }
 
   function footer(S) {
-    var wa = (S.whatsapp || '').replace(/[^0-9]/g, '');
+    var wa = waNumber(S.whatsapp);
     var info = [];
     if (S.contact_phone) info.push(el('li', null, el('span', { text: t('phone') }), el('a', { href: 'tel:' + S.contact_phone.replace(/\s/g, ''), text: S.contact_phone, dir: 'ltr' })));
-    if (wa) info.push(el('li', null, el('span', { text: t('whatsapp') }), el('a', { href: 'https://wa.me/' + wa, target: '_blank', rel: 'noopener', text: S.whatsapp, dir: 'ltr' })));
+    if (wa) info.push(el('li', null, el('span', { text: t('whatsapp') }), el('a', { href: 'https://wa.me/' + wa, target: '_blank', rel: 'noopener', text: phoneText(S.whatsapp), dir: 'ltr' })));
     if (S.contact_email) info.push(el('li', null, el('span', { text: t('email') }), el('a', { href: 'mailto:' + S.contact_email, text: S.contact_email, dir: 'ltr' })));
     var addr = S['address_' + lang] || S.address_en; if (addr) info.push(el('li', null, el('span', { text: t('address') }), el('b', { text: addr })));
     return el('footer', { class: 'foot', id: 'contact' },
@@ -201,9 +225,9 @@
       el('div', { class: 'wrap legal' }, el('span', { text: '© ' + new Date().getFullYear() + ' ' + t('footer_rights') + ' · v2026-12-11' })));
   }
 
-  function mount(active) {
+  function mount(active, opts) {
     applyI18n();
-    var h = $('#hdr'); if (h) h.replaceWith(header(active));
+    var h = $('#hdr'); if (h) { var top = header(active), bk = backBar(opts); h.replaceWith(top); if (bk) top.after(bk); }
     paintCount();
     return settings().then(function (S) { var f = $('#ftr'); if (f) f.replaceWith(footer(S)); var u = $('#utilr'); if (u && S.contact_phone) u.appendChild(el('a', { href: 'tel:' + S.contact_phone.replace(/\s/g, ''), text: S.contact_phone, dir: 'ltr' })); return S; });
   }
@@ -213,7 +237,7 @@
   function priceless(c) {
     var a = el('a', { class: 'btn line', href: '#', text: t('ask_course') });
     settings().then(function (S) {
-      var wa = (S.whatsapp || '').replace(/[^0-9]/g, '');
+      var wa = waNumber(S.whatsapp);
       var msg = encodeURIComponent(pick(c, 'title'));
       if (wa) { a.href = 'https://wa.me/' + wa + '?text=' + msg; a.target = '_blank'; a.rel = 'noopener'; }
       else if (S.contact_phone) a.href = 'tel:' + S.contact_phone.replace(/\s/g, '');
@@ -245,6 +269,6 @@
   }
 
   window.SB = { CFG: CFG, t: t, lang: lang, setLang: setLang, pick: pick, money: money, dateText: dateText, el: el, clear: clear, $: $, applyI18n: applyI18n,
-    get: get, rpc: rpc, upload: upload, media: media, settings: settings, cart: cart, mount: mount, header: header, footer: footer,
+    get: get, rpc: rpc, upload: upload, media: media, settings: settings, cart: cart, mount: mount, crumb: crumb, waLink: waLink, phoneText: phoneText, header: header, footer: footer,
     icon: icon, courseRow: courseRow, teacherFigure: teacherFigure, bookCover: bookCover, initials: initials };
 })();
