@@ -20,7 +20,7 @@
       pages: ['Book One cover', 'A welcome to contributors', 'Unit 4 opening page', 'A reading page from Unit 4', 'How a specialist’s section looks', 'The three books'],
       pdf: 'Download the six pages as a PDF (2 MB)',
       steps_h: 'How it works',
-      steps: ['<b>Choose the book and strand</b> that fit your field, or leave the choice to us.', '<b>Write one or two pages</b> in Arabic or English, and paste them or upload a file.', '<b>We translate and adapt it</b> to the book’s level, then send it back for your approval.', '<b>It is published</b> in the book, with your name in the Contributors section.'],
+      steps: ['<b>Write one or two pages</b> in Arabic or English, and paste them or upload a file.', '<b>We translate and adapt it</b> to the book’s level, then send it back for your approval.', '<b>It is published</b> in the book, with your name in the Contributors section.'],
       form_h: 'Send your section',
       form_p: 'We only ask for what appears in the book, and one way to reach you.',
       f_name: 'Your name, as it should appear *', h_name: 'For example: Khalid Al-Mansouri',
@@ -68,7 +68,7 @@
       pages: ['غلاف الكتاب الأول', 'كلمة ترحيب بالمساهمين', 'الصفحة الأولى من الوحدة 4', 'صفحة قراءة من الوحدة 4', 'كيف يبدو قسم المختص', 'الكتب الثلاثة'],
       pdf: 'تحميل الصفحات الست بصيغة PDF (2 ميغابايت)',
       steps_h: 'كيف تسير العملية',
-      steps: ['<b>اختر الكتاب والمحور</b> المناسبين لتخصصك، أو اترك الاختيار لنا.', '<b>اكتب صفحة أو صفحتين</b> بالعربية أو بالإنجليزية، والصقها أو ارفعها في ملف.', '<b>نترجمه ونكيّفه</b> مع مستوى الكتاب، ثم نعيده إليك لتوافق عليه.', '<b>يُنشر في الكتاب</b> واسمك في قسم المساهمين.'],
+      steps: ['<b>اكتب صفحة أو صفحتين</b> بالعربية أو بالإنجليزية، والصقها أو ارفعها في ملف.', '<b>نترجمه ونكيّفه</b> مع مستوى الكتاب، ثم نعيده إليك لتوافق عليه.', '<b>يُنشر في الكتاب</b> واسمك في قسم المساهمين.'],
       form_h: 'أرسل قسمك',
       form_p: 'لا نطلب إلا ما يظهر في الكتاب، ووسيلة واحدة للتواصل معك.',
       f_name: 'اسمك كما تريده أن يظهر *', h_name: 'مثلًا: خالد المنصوري',
@@ -121,7 +121,7 @@
       l.appendChild(i); l.appendChild(document.createTextNode(it[1])); $(id).appendChild(l);
     });
   }
-  radios('book', k('books')); radios('credit', k('credits'));
+  radios('credit', k('credits'));
   $('strand').appendChild(new Option('', ''));
   k('strand_labels').forEach(function (lab, i) { $('strand').appendChild(new Option(lab, STRANDS[i])); });
   document.querySelectorAll('input[name=credit]').forEach(function (r) { r.addEventListener('change', function () { $('photo_box').hidden = r.value !== 'name_photo' || !r.checked; }); });
@@ -140,8 +140,8 @@
   $('cf').addEventListener('submit', function (e) {
     e.preventDefault();
     var err = $('err'); err.textContent = '';
-    var credit = picked('credit'), book = picked('book');
-    if (v('name').length < 2 || v('field').length < 2 || !v('strand') || !book || !credit || !v('contact')) { err.textContent = k('e_missing'); return; }
+    var credit = picked('credit');
+    if (v('name').length < 2 || v('field').length < 2 || !v('strand') || !credit || !v('contact')) { err.textContent = k('e_missing'); return; }
     var c = v('contact');
     if (c.indexOf('@') > -1 ? !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(c) : !/^\+?[0-9][0-9 ()-]{6,24}$/.test(c)) { err.textContent = k('e_contact'); $('contact').focus(); return; }
     var doc = $('file').files[0], dext = null;
@@ -159,7 +159,7 @@
     var upDoc = doc ? SB.upload('contributor-files', 'inbox/' + uuid() + '.' + dext, doc) : Promise.resolve(null);
     var upPh = credit === 'name_photo' ? SB.upload('contributor-photos', 'inbox/' + uuid() + '.' + pext, ph) : Promise.resolve(null);
     Promise.all([upDoc, upPh]).then(function (paths) {
-      var p = { file_path: paths[0], photo_path: paths[1], website: $('website').value, lang: L, book: book, credit: credit, strand: v('strand'), consent: true };
+      var p = { file_path: paths[0], photo_path: paths[1], website: $('website').value, lang: L, book: 'any', credit: credit, strand: v('strand'), consent: true };
       ['name', 'academic_title', 'field', 'institution', 'section_title', 'body', 'contact'].forEach(function (id) { p[id] = v(id); });
       return SB.rpc('submit_be_contribution', { p: p });
     }, function () { throw new Error('upload'); }).then(function (r) {
