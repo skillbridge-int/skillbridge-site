@@ -14,13 +14,13 @@
       strands_h: 'The strands',
       strands: ['Banking & Finance', 'Economics', 'Accounting', 'E-commerce', 'The Business Environment', 'Administration & Management'],
       how_h: 'How your section appears',
-      how: ['It sits inside the unit that matches your field, as a feature box with your name and title.', 'Your name is listed in the book’s Contributors section, with your photo if you choose.', 'You see the edited version and approve it before it is printed.'],
+      how: ['It sits inside the unit that matches your field, as a feature box with your name and title.', 'Your name is listed in the book’s Contributors section, with your photo if you choose.'],
       samples_h: 'Sample pages from Book One',
       samples_p: 'Swipe through six pages. Tap a page to open it full size.',
       pages: ['Book One cover', 'A welcome to contributors', 'Unit 4 opening page', 'A reading page from Unit 4', 'How a specialist’s section looks', 'The three books'],
       pdf: 'Download the six pages as a PDF (2 MB)',
       steps_h: 'How it works',
-      steps: ['<b>Write one or two pages</b> in Arabic or English, and paste them or upload a file.', '<b>We translate and adapt it</b> to the book’s level, then send it back for your approval.', '<b>It is published</b> in the book, with your name in the Contributors section.'],
+      steps: ['<b>Write one or two pages</b> in Arabic or English, and paste them or upload a file.', '<b>We translate and adapt it</b> to the book’s level.', '<b>It is published</b> in the book, with your name in the Contributors section.'],
       form_h: 'Send your section',
       form_p: 'We only ask for what appears in the book, and one way to reach you.',
       f_name: 'Your name, as it should appear *', h_name: 'For example: Khalid Al-Mansouri',
@@ -37,7 +37,7 @@
       f_credit: 'How should we credit you? *', credits: [['name', 'Name only'], ['name_photo', 'Name with photo']],
       f_photo: 'Your photo *', h_photo: 'JPG, PNG or WebP, up to 3 MB.',
       f_contact: 'Email or WhatsApp number *', h_contact: 'One way to reach you about your section. It is never published.',
-      consent: 'This section is my own work. SkillBridge International may edit and translate it for the book’s level and publish it in SkillBridge Business English under my name (and photo, if I chose it). I approve the final version before it is printed. I keep the copyright; SkillBridge publishes it first, and after two years I may republish it elsewhere, crediting the book. Sending it does not guarantee that it will be used.',
+      consent: 'This section is my own work. SkillBridge International may edit and translate it for the book’s level and publish it in SkillBridge Business English under my name (and photo, if I chose it). By sending it, I give my final approval for this use. I keep the copyright; SkillBridge publishes it first, and after two years I may republish it elsewhere, crediting the book. Sending it does not guarantee that it will be used.',
       send: 'Send my section', sending: 'Sending…',
       privacy: 'Your contact detail is used only to reach you about your section and is not shared.',
       e_missing: 'Please fill in the fields marked *.', e_contact: 'Please enter a valid email address or WhatsApp number.',
@@ -47,7 +47,7 @@
       e_upload: 'The file could not be uploaded. Please try again.',
       e_too_many: 'We have already received three sections from you today. Please try again tomorrow.', e_busy: 'Please try again in a few minutes.',
       e_generic: 'Something went wrong. Please try again, or contact us on WhatsApp.',
-      done_h: 'Thank you for your section', done_p: 'We have received it safely. We will contact you once it has been translated and adapted, so you can approve it.', done_code: 'Your reference code'
+      done_h: 'Thank you for your section', done_p: 'We have received it safely. Our editorial team will now translate and adapt it for the book.', done_code: 'Your reference code'
     },
     ar: {
       kicker: 'SkillBridge Business English · المساهمون',
@@ -62,13 +62,13 @@
       strands_h: 'المحاور',
       strands: ['الصيرفة والتمويل', 'الاقتصاد', 'المحاسبة', 'التجارة الإلكترونية', 'بيئة الأعمال', 'الإدارة'],
       how_h: 'كيف يظهر قسمك',
-      how: ['يوضع داخل الوحدة التي تناسب تخصصك، في إطار خاص يحمل اسمك ولقبك.', 'يُذكر اسمك في قسم المساهمين بالكتاب، مع صورتك إن رغبت.', 'تطّلع على النسخة المحرّرة وتوافق عليها قبل الطباعة.'],
+      how: ['يوضع داخل الوحدة التي تناسب تخصصك، في إطار خاص يحمل اسمك ولقبك.', 'يُذكر اسمك في قسم المساهمين بالكتاب، مع صورتك إن رغبت.'],
       samples_h: 'صفحات من الكتاب الأول',
       samples_p: 'مرّر بين ست صفحات، واضغط على أي صفحة لفتحها بحجمها الكامل.',
       pages: ['غلاف الكتاب الأول', 'كلمة ترحيب بالمساهمين', 'الصفحة الأولى من الوحدة 4', 'صفحة قراءة من الوحدة 4', 'كيف يبدو قسم المختص', 'الكتب الثلاثة'],
       pdf: 'تحميل الصفحات الست بصيغة PDF (2 ميغابايت)',
       steps_h: 'كيف تسير العملية',
-      steps: ['<b>اكتب صفحة أو صفحتين</b> بالعربية أو بالإنجليزية، والصقها أو ارفعها في ملف.', '<b>نترجمه ونكيّفه</b> مع مستوى الكتاب، ثم نعيده إليك لتوافق عليه.', '<b>يُنشر في الكتاب</b> واسمك في قسم المساهمين.'],
+      steps: ['<b>اكتب صفحة أو صفحتين</b> بالعربية أو بالإنجليزية، والصقها أو ارفعها في ملف.', '<b>نترجمه ونكيّفه</b> مع مستوى الكتاب.', '<b>يُنشر في الكتاب</b> واسمك في قسم المساهمين.'],
       form_h: 'أرسل قسمك',
       form_p: 'لا نطلب إلا ما يظهر في الكتاب، ووسيلة واحدة للتواصل معك.',
       f_name: 'اسمك كما تريده أن يظهر *', h_name: 'مثلًا: خالد المنصوري',
@@ -85,7 +85,7 @@
       f_credit: 'كيف تريد أن يُذكر اسمك؟ *', credits: [['name', 'الاسم فقط'], ['name_photo', 'الاسم مع الصورة']],
       f_photo: 'صورتك *', h_photo: 'JPG أو PNG أو WebP، حتى 3 ميغابايت.',
       f_contact: 'البريد الإلكتروني أو رقم واتساب *', h_contact: 'وسيلة واحدة للتواصل معك بشأن قسمك، ولا تُنشر.',
-      consent: 'هذا القسم من عملي. ويحق لـ SkillBridge International تحريره وترجمته بما يناسب مستوى الكتاب ونشره في سلسلة SkillBridge Business English باسمي (ومع صورتي إن اخترت ذلك)، على أن أوافق على الصيغة النهائية قبل الطباعة. وأحتفظ بحقوق التأليف؛ فتنشره SkillBridge أولًا، ويحق لي بعد سنتين إعادة نشره في مكان آخر مع الإشارة إلى الكتاب. وأفهم أن الإرسال لا يضمن استخدامه.',
+      consent: 'هذا القسم من عملي. ويحق لـ SkillBridge International تحريره وترجمته بما يناسب مستوى الكتاب ونشره في سلسلة SkillBridge Business English باسمي (ومع صورتي إن اخترت ذلك)، وأعدّ إرسالي له موافقة نهائية على ذلك. وأحتفظ بحقوق التأليف؛ فتنشره SkillBridge أولًا، ويحق لي بعد سنتين إعادة نشره في مكان آخر مع الإشارة إلى الكتاب. وأفهم أن الإرسال لا يضمن استخدامه.',
       send: 'أرسل قسمي', sending: 'جارٍ الإرسال…',
       privacy: 'تُستخدم وسيلة التواصل للتواصل معك بشأن قسمك فقط، ولا تُشارك مع أحد.',
       e_missing: 'يرجى تعبئة الحقول المعلّمة بـ *.', e_contact: 'يرجى كتابة بريد إلكتروني أو رقم واتساب صحيح.',
@@ -95,7 +95,7 @@
       e_upload: 'تعذّر رفع الملف، يرجى المحاولة مرة أخرى.',
       e_too_many: 'وصلتنا منك اليوم ثلاثة أقسام، يرجى المحاولة غدًا.', e_busy: 'يرجى المحاولة بعد دقائق.',
       e_generic: 'حدث خطأ. حاول مرة أخرى أو تواصل معنا عبر واتساب.',
-      done_h: 'شكرًا لك على قسمك', done_p: 'وصلنا قسمك بأمان، وسنتواصل معك بعد ترجمته وتكييفه لتوافق عليه.', done_code: 'رمزك المرجعي'
+      done_h: 'شكرًا لك على قسمك', done_p: 'وصلنا قسمك بأمان، وسيبدأ فريق التحرير ترجمته وتكييفه للكتاب.', done_code: 'رمزك المرجعي'
     }
   };
   var L = SB.lang === 'ar' ? 'ar' : 'en', w = W[L];
