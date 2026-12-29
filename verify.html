@@ -24,7 +24,7 @@
 </div></section>
 </main>
 <div id="ftr"></div>
-<script src="assets/app.js?v=20261217"></script>
+<script src="assets/app.js?v=20261229"></script>
 <script>
 SB.mount('');
 var q = new URLSearchParams(location.search);
@@ -38,7 +38,7 @@ function show(j) {
   var course = (ar && j.course_ar) ? j.course_ar : j.course;
   box.appendChild(el('div', { class: 'vres ' + (ok ? 'good' : 'bad') },
     el('h2', { text: (ok ? '✓ ' : '✕ ') + t(ok ? 'v_ok' : 'v_revoked') }),
-    row('v_ref', j.reference), row('v_student', j.student), row('v_course', course + (j.level ? ' · ' + j.level : '')),
+    row('v_ref', j.reference), j.kind ? row('v_type', t('v_' + j.kind)) : null, row('v_student', j.student), row('v_course', course + (j.level ? ' · ' + j.level : '')),
     row('v_date', j.issued_on), j.hours ? row('v_hours', String(j.hours)) : null, !ok && j.cancelled_on ? row('v_cancelled', j.cancelled_on) : null));
 }
 function run() {
