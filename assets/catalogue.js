@@ -77,7 +77,7 @@
     return el('a', { class: 'span', href: 'course.html#' + c.slug, style: '--f:' + fill + ';--k:' + ink },
       svg('0 0 100 100', { preserveAspectRatio: 'none', 'aria-hidden': 'true' }, path(prog ? archPath(c.sub_levels) : 'M0 0H100V76H95V100H88V76H12V100H5V76H0Z')),
       el('span', null, el('strong', { text: pt(c, 'title') }), c.cefr ? el('em', { text: pt(level(D, c.cefr), 'name') }) : null,
-        prog ? [el('span', { text: subs(c.sub_levels) }), el('span', { text: ar ? weeks(c.weeks) + ' لكل منها' : weeks(c.weeks) + ' each' }), el('span', { text: c.price == null ? TX.ask : lyd(c.price, c.currency) + (ar ? ' لكل منها' : ' each') })]
+        prog ? [el('span', { class: 'names' }, names(c).map(function (x) { return el('span', { text: x }); })), el('span', { text: ar ? weeks(c.weeks) + ' لكل منها' : weeks(c.weeks) + ' each' }), el('span', { text: c.price == null ? TX.ask : lyd(c.price, c.currency) + (ar ? ' لكل منها' : ' each') })]
           : [el('span', { text: (c.audience === 'child' ? TX.child : TX.adult) + (ar ? '، ' : ', ') + (c.format === 'one' ? TX.one : TX.group).toLowerCase() }), el('span', { text: ar ? c.sessions + ' حصة' : c.sessions + ' sessions' }), el('span', { text: ar ? 'الحصة ' + c.minutes + ' دقيقة' : c.minutes + ' min each' }), el('span', { text: c.price == null ? TX.ask : lyd(c.price, c.currency) })],
         c.enrol_state === 'soon' ? el('u', { text: TX.soonS }) : null));
   }
@@ -94,7 +94,8 @@
     }
     return b;
   }
-  function parts(c, name, on) { return el('ol', { class: 'parts' }, c.parts.map(function (p) { return el('li', { class: on === p.n ? 'on' : null }, el('b', null, bdi(c.cefr + '.' + p.n)), el('i', { text: name + ' ' + p.n }), el('span', { text: ar ? p.can_ar : p.can_en })); })); }
+  function names(c) { return c.parts.map(function (p) { return pt(p, 'name'); }); }
+  function parts(c, on) { return el('ol', { class: 'parts' }, c.parts.map(function (p) { return el('li', { class: on === p.n ? 'on' : null }, el('i', { text: pt(p, 'name') }), el('span', { text: ar ? p.can_ar : p.can_en })); })); }
   function draft(c) { return c.parts.some(function (p) { return !p.confirmed; }) ? el('p', { class: 'draft', text: TX.draft }) : null; }
   function priceLine(D) {
     var a = D.prog.filter(function (c) { return c.price != null; }), last = a.length - 1;
@@ -120,10 +121,10 @@
       if (!c) { one.appendChild(el('p', { text: TX.noneHere })); one.appendChild(wa(TX.aboveMsg, 'cbtn ink', TX.tell)); return; }
       var fee = c.price == null ? TX.ask : lyd(c.price, c.currency);
       one.appendChild(el('p', { text: ar ? subs(c.sub_levels) + '. مدة كل منها ' + weeks(c.weeks) + '، ' + c.classes_per_week + ' أيام في الأسبوع، ' + hours(c.minutes) + ' في اليوم مع استراحة قصيرة، وساعتا تدريب في الأسبوع يراجعهما معلّمك. الرسوم ' + fee + ' لكل مستوى فرعي.' : subs(c.sub_levels) + ', each ' + weeks(c.weeks) + ' and ' + fee + '. Classes are ' + c.classes_per_week + ' days a week, ' + hours(c.minutes) + ' a day with a short break, plus ' + c.practice_hours + ' hours of practice a week that your teacher checks.' }));
-      one.appendChild(el('p', null, el('b', { text: ar ? 'يكتمل المستوى ' + code + ' بعد ' + code + '.' + c.sub_levels + '، والشهادة تُمنح للمستوى الكامل.' : code + ' is complete after ' + code + '.' + c.sub_levels + '. The certificate is awarded for the full level.' })));
+      one.appendChild(el('p', null, el('b', { text: ar ? 'يكتمل المستوى ' + code + ' بعد مستوى «' + names(c).pop() + '»، والشهادة تُمنح للمستوى الكامل.' : 'Level ' + code + ' is complete after ' + names(c).pop() + '. The certificate is awarded for the full level.' })));
       if (c.enrol_state === 'soon') { one.appendChild(el('p', { class: 'soonbox', text: TX.soon })); one.appendChild(el('a', { class: 'cbtn ink', href: 'register.html#' + c.slug, text: TX.interest })); }
       one.appendChild(el('a', { href: 'course.html#' + c.slug, text: TX.more }));
-      panel.appendChild(el('div', null, parts(c, name, part), draft(c)));
+      panel.appendChild(el('div', null, parts(c, part), draft(c)));
     }
     function dim() {
       D.courses.forEach(function (c) { if (c._node) c._node.classList.toggle('dim', !((!cur || c.cefr === cur) && (f.who === 'all' || f.who === c.audience) && (f.tongue === 'all' || f.tongue === c.language) && (f.fmt === 'all' || f.fmt === c.format))); });
@@ -141,8 +142,8 @@
           svg('0 0 200 200', { class: 'ring', 'aria-hidden': 'true' }, (function () { var g = document.createElementNS(NS, 'g'); g.setAttribute('transform', 'translate(-170.7 13.6) scale(1.44)'); g.appendChild(path(RING, { fill: 'none', stroke: '#e8a13a', 'stroke-width': 4.4, 'stroke-linecap': 'round' })); return g; })()));
         var node = el('div', { class: 'lv' + (c ? '' : ' half') }, big);
         if (c) {
-          var row = el('div', { class: 'kids' });
-          c.parts.forEach(function (p) { var b = el('button', { type: 'button', class: 'small', 'aria-pressed': 'false', 'aria-label': v.code + '.' + p.n + ' ' + name + ' ' + p.n, text: v.code + '.' + p.n, onclick: function () { show(v.code, p.n); panel.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } }); kids.push(b); row.appendChild(el('div', { class: 'kid' }, b, el('span', { dir: d1, text: name + ' ' + p.n }))); });
+          var row = el('div', { class: 'kids', dir: d1 });
+          c.parts.forEach(function (p) { var b = el('button', { type: 'button', class: 'small', 'aria-pressed': 'false', dir: d1, text: pt(p, 'name'), onclick: function () { show(v.code, p.n); panel.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } }); kids.push(b); row.appendChild(el('div', { class: 'kid' }, b)); });
           node.appendChild(el('div', { class: 'trunk', 'aria-hidden': 'true' })); node.appendChild(row);
         } else node.appendChild(el('span', { class: 'shut', dir: d1, text: TX.shut }));
         cells[v.code] = { node: node, big: big, kids: kids }; tree.appendChild(node);
@@ -184,10 +185,10 @@
         el('aside', { class: 'light' }, el('p', { class: 'fee', text: c.price == null ? TX.ask : lyd(c.price, c.currency) + (prog ? (ar ? ' لكل مستوى فرعي' : ' per sub-level') : '') }), prog && c.price != null ? el('p', { text: lyd(c.price * c.sub_levels, c.currency) + ' ' + TX.whole }) : null,
           el('dl', { class: 'facts' }, facts.map(function (x) { return el('div', null, el('dt', { text: x[0] }), el('dd', { text: x[1] })); })), prog && !soon ? [chk, reg] : [reg, chk])));
       if (!prog) return;
-      root.appendChild(el('section', { class: 'duo deep' }, el('div', { class: 'wrap' }, el('div', null, el('h2', { text: TX.subsH[c.sub_levels] || subs(c.sub_levels) }), parts(c, name), draft(c)), el('div', null, el('h2', { text: TX.joinH }), el('ol', { class: 'join' }, el('li', { text: TX.j1 }), el('li', { text: TX.j2 }), el('li', { text: TX.j3 }))))));
+      root.appendChild(el('section', { class: 'duo deep' }, el('div', { class: 'wrap' }, el('div', null, el('h2', { text: TX.subsH[c.sub_levels] || subs(c.sub_levels) }), parts(c), draft(c)), el('div', null, el('h2', { text: TX.joinH }), el('ol', { class: 'join' }, el('li', { text: TX.j1 }), el('li', { text: TX.j2 }), el('li', { text: TX.j3 }))))));
       root.appendChild(el('section', { class: 'duo light' }, el('div', { class: 'wrap' }, el('div', null, el('h2', { text: TX.certH }), el('p', { text: ar ? 'تُمنح شهادة SkillBridge بعد إتمام المستوى الكامل: ' + TX.subsH[c.sub_levels] + '، وحضور 70% على الأقل، و60% في التقييم النهائي.' : 'The SkillBridge certificate is awarded for the full level: ' + (c.sub_levels === 2 ? 'both' : 'all three') + ' sub-levels, at least 70% attendance and 60% in the final assessment.' })), el('div', { class: 'side' }, el('h3', { text: TX.stopH }), el('p', { text: TX.stop })))));
       root.appendChild(el('section', { class: 'wrap lvtable' }, el('h2', { text: TX.cmpH }), el('table', null, el('thead', null, el('tr', null, TX.c.map(function (x) { return el('th', { scope: 'col', text: x }); }))),
-        el('tbody', null, D.prog.map(function (x) { return el('tr', { class: x === c ? 'on' : null }, el('th', { scope: 'row' }, el('a', { href: '#' + x.slug, 'aria-current': x === c ? 'page' : null }, bdi(x.cefr)), el('span', { text: pt(level(D, x.cefr), 'name') })), el('td', { text: String(x.sub_levels) }), el('td', { text: weeks(x.weeks * x.sub_levels) }), el('td', { text: x.price == null ? TX.ask : lyd(x.price, x.currency) }), el('td', { text: x.price == null ? TX.ask : lyd(x.price * x.sub_levels, x.currency) })); })))));
+        el('tbody', null, D.prog.map(function (x) { return el('tr', { class: x === c ? 'on' : null }, el('th', { scope: 'row' }, el('a', { href: '#' + x.slug, 'aria-current': x === c ? 'page' : null }, bdi(x.cefr)), el('span', { text: pt(level(D, x.cefr), 'name') })), el('td', null, names(x).map(function (n) { return el('span', { class: 'ln', text: n }); })), el('td', { text: weeks(x.weeks * x.sub_levels) }), el('td', { text: x.price == null ? TX.ask : lyd(x.price, x.currency) }), el('td', { text: x.price == null ? TX.ask : lyd(x.price * x.sub_levels, x.currency) })); })))));
     }
     load().then(function (d) { D = d; draw(); window.addEventListener('hashchange', function () { if (location.hash === '#contact') return; draw(); scrollTo(0, 0); }); }).catch(function (e) { if (window.console) console.error(e); failed(root); });
   }

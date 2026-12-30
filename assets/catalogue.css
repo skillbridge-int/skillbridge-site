@@ -39,9 +39,9 @@
 .trunk{width:2px;height:20px;background:#fff}
 .kids{display:grid;grid-auto-flow:column;grid-auto-columns:120px}
 .kid{position:relative;padding-top:20px;display:flex;flex-direction:column;align-items:center;gap:5px}
-.kid::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:#fff}.kid:first-child::before{left:50%}.kid:last-child::before{right:50%}
+.kid::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:#fff}.kid:first-child::before{inset-inline-start:50%}.kid:last-child::before{inset-inline-end:50%}
 .kid::after{content:"";position:absolute;top:0;left:calc(50% - 1px);width:2px;height:20px;background:#fff}
-.small{width:66px;height:66px;padding:0;border-radius:50%;border:2px solid #fff;background:#2c6db4;color:#fff;font:inherit;font-weight:700;font-size:18px;cursor:pointer}
+.small{width:108px;height:108px;padding:4px;border-radius:50%;border:2px solid #fff;background:#2c6db4;color:#fff;font:inherit;font-weight:600;font-size:14.5px;line-height:1.25;cursor:pointer}
 .small:hover{background:#3d80ca}.small[aria-pressed=true]{background:#e8a13a;color:#0f2447}
 .kid span,.shut{font-size:14px;line-height:1.3;text-align:center;max-width:108px;color:#e3ecf8}.shut{margin-top:10px;max-width:none;font-size:15px}
 .panel{border-radius:0;box-shadow:none;border:0;grid-column:1/-1;padding:26px 30px;display:flex;flex-wrap:wrap;gap:22px 56px;scroll-margin:90px}
@@ -49,7 +49,7 @@
 .panel h2{font-size:1.9rem}.panel .can{font-size:1.18rem}.panel .shutb{min-height:44px;padding:4px 16px}
 .soonbox{padding:10px 14px;background:#fff;border-inline-start:5px solid #e8a13a;font-weight:600}
 .parts{margin:0;padding:0;list-style:none}.parts li{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 16px;padding:9px 10px;border-top:1px solid rgba(232,161,58,.55)}
-.light .parts li{border-color:#9db4d0}.parts li.on{background:#fff}.parts b{flex:0 0 46px}.parts i{flex:0 0 168px;font-style:normal;font-weight:600;color:#f1b455}.light .parts i{color:#1f5a9e}.parts span{flex:1 1 220px}
+.light .parts li{border-color:#9db4d0}.parts li.on{background:#fff}.parts i{flex:0 0 188px;font-style:normal;font-weight:600;color:#f1b455}.light .parts i{color:#1f5a9e}.parts span{flex:1 1 220px}
 
 /* arches */
 .map{padding:58px 0 66px}.map h2{font-size:2.25rem}.map h3{font-size:1.45rem;margin:40px 0 14px}
@@ -106,7 +106,7 @@ aside .cbtn{display:flex;margin-top:10px}
 
 @media(max-width:760px){
   .chero{padding-top:28px}.tree{gap:30px 8px;padding:32px 0 46px}.lv{grid-column:1/-1}.lv.half{grid-column:auto}.big{width:112px;height:112px}.big b{font-size:32px}.big span{font-size:13.5px}
-  .kids{grid-auto-columns:84px}.small{width:54px;height:54px;font-size:16px}.kid span{max-width:78px}.panel{padding:20px 14px}.parts li{padding-inline:0}.parts i{flex-basis:150px}
+  .kids{grid-auto-columns:minmax(0,106px)}.small{width:98px;height:98px;padding:2px;font-size:13px}.panel{padding:20px 14px}.parts li{padding-inline:0}.parts i{flex-basis:100%}
   .map{padding:44px 0 48px}.map h2{font-size:2rem}.pin,.dash{display:none}
   .bridge{display:flex;flex-direction:column;gap:10px}.bridge .span{grid-column:auto!important;grid-row:auto}.rung{display:grid;grid-template-columns:54px minmax(0,1fr);gap:12px}.rung>.dot{display:grid;width:54px;height:54px}
   .bridge.short{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.bridge.short .rung{display:block}.bridge.short .dot{display:none}.bridge.short .span{grid-row:auto}
@@ -115,3 +115,5 @@ aside .cbtn{display:flex;margin-top:10px}
   .lvtable th,.lvtable td{padding:10px 4px;font-size:.88rem}.rgroup>strong{flex-basis:100%;padding-top:0}
 }
 @media(min-width:761px) and (max-width:900px){.span strong{font-size:19px}.span>span{font-size:14px;padding-inline:9px}.others{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+.span .names{display:flex;flex-direction:column;margin:3px 0}.bridge .span>span{padding-bottom:88px}.names>span::before{content:"";display:inline-block;width:7px;height:7px;margin-inline-end:8px;border-radius:50%;background:currentColor;vertical-align:.1em}.lvtable .ln{display:block}
