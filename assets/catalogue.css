@@ -117,3 +117,6 @@ aside .cbtn{display:flex;margin-top:10px}
 @media(min-width:761px) and (max-width:900px){.span strong{font-size:19px}.span>span{font-size:14px;padding-inline:9px}.others{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 .span .names{display:flex;flex-direction:column;margin:3px 0}.bridge .span>span{padding-bottom:88px}.names>span::before{content:"";display:inline-block;width:7px;height:7px;margin-inline-end:8px;border-radius:50%;background:currentColor;vertical-align:.1em}.lvtable .ln{display:block}
+
+.small{display:inline-flex;flex-direction:column;align-items:center;justify-content:center}.small b{font-size:27px;line-height:1.1}.kid .small span{font-size:13.5px;line-height:1.2;color:inherit;max-width:94px}
+@media(max-width:760px){.small b{font-size:24px}.kid .small span{font-size:12.5px;max-width:88px}}

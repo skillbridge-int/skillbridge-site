@@ -143,7 +143,7 @@
         var node = el('div', { class: 'lv' + (c ? '' : ' half') }, big);
         if (c) {
           var row = el('div', { class: 'kids', dir: d1 });
-          c.parts.forEach(function (p) { var b = el('button', { type: 'button', class: 'small', 'aria-pressed': 'false', dir: d1, text: pt(p, 'name'), onclick: function () { show(v.code, p.n); panel.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } }); kids.push(b); row.appendChild(el('div', { class: 'kid' }, b)); });
+          c.parts.forEach(function (p) { var b = el('button', { type: 'button', class: 'small', 'aria-pressed': 'false', dir: d1, 'aria-label': pt(p, 'name'), onclick: function () { show(v.code, p.n); panel.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } }, el('b', { text: String(p.n) }), el('span', { text: pt(p, 'name').replace(/ \d$/, '') })); kids.push(b); row.appendChild(el('div', { class: 'kid' }, b)); });
           node.appendChild(el('div', { class: 'trunk', 'aria-hidden': 'true' })); node.appendChild(row);
         } else node.appendChild(el('span', { class: 'shut', dir: d1, text: TX.shut }));
         cells[v.code] = { node: node, big: big, kids: kids }; tree.appendChild(node);
