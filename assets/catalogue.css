@@ -33,7 +33,7 @@
 .langs{display:inline-flex;margin-top:34px;border:2px solid #fff;border-radius:11px;overflow:hidden}.langs button{min-height:52px;min-width:132px;padding:6px 26px;border:0;background:transparent;color:#fff;font:inherit;font-size:1.2rem;font-weight:700;cursor:pointer}.langs button[aria-pressed=true]{background:#fff;color:#0f2447}.langs button:not([aria-pressed=true]):hover{background:rgba(255,255,255,.12)}
 .opts{display:grid;gap:8px;width:100%}.opts a{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px;padding:10px 14px;background:#fff;border:2px solid #9db4d0;text-decoration:none}.opts a:hover{border-color:#12284a}.opts b{font-size:1.08rem}.opts span{flex:1 1 150px}.opts strong{flex-basis:100%;font-size:1.15rem}.opts em{font-style:normal;font-weight:600;color:#8a4b00}
 .pickopt{margin-bottom:18px}.pickopt a{background:transparent}.pickopt a[aria-current]{background:#fff;border-color:#12284a;box-shadow:inset 6px 0 0 #e8a13a}[dir=rtl] .pickopt a[aria-current]{box-shadow:inset -6px 0 0 #e8a13a}
-.span .two{display:flex;flex-wrap:wrap;gap:0 10px}.span .two b{font-weight:700}.itlink{margin:22px 0 0!important}
+.span .optfee{display:flex;flex-wrap:wrap;gap:0 10px}.span .optfee b{font-weight:700}.itlink{margin:22px 0 0!important}
 
 /* level tree */
 .tree{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:dense;gap:38px 26px;padding:46px 0 72px;direction:ltr}
@@ -118,7 +118,7 @@ aside .cbtn{display:flex;margin-top:10px}
   .bridge.short{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.bridge.short .rung{display:block}.bridge.short .dot{display:none}.bridge.short .span{grid-row:auto}
   .others{grid-template-columns:repeat(2,minmax(0,1fr))}.need .cbtn{margin-top:4px}
   .weeks{padding:52px 0 46px;gap:44px}.weeks>div+div{margin-top:0}
-  .lvtable th,.lvtable td{padding:10px 4px;font-size:.88rem}.lvtable .two tr>:nth-child(3),.lvtable .two tr>:nth-child(5){display:none}.lvtable .two td:last-child b,.lvtable .two td b{display:block}.rgroup>strong{flex-basis:100%;padding-top:0}
+  .lvtable th,.lvtable td{padding:10px 4px;font-size:.88rem}.lvtable .feepair tr>:nth-child(3),.lvtable .feepair tr>:nth-child(5){display:none}.lvtable .feepair td:last-child b,.lvtable .feepair td b{display:block}.rgroup>strong{flex-basis:100%;padding-top:0}
 }
 @media(min-width:761px) and (max-width:900px){.span strong{font-size:19px}.span>span{font-size:14px;padding-inline:9px}.others{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
@@ -126,4 +126,4 @@ aside .cbtn{display:flex;margin-top:10px}
 
 .small{display:inline-flex;flex-direction:column;align-items:center;justify-content:center}.small b{font-size:27px;line-height:1.1}.kid .small span{font-size:13.5px;line-height:1.2;color:inherit;max-width:94px}
 @media(max-width:760px){.small b{font-size:24px}.kid .small span{font-size:12.5px;max-width:88px}}
-@media(max-width:920px){.lvtable .two td b{display:block}}
+@media(max-width:920px){.lvtable .feepair td b{display:block}}
