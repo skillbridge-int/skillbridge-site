@@ -126,3 +126,4 @@ aside .cbtn{display:flex;margin-top:10px}
 
 .small{display:inline-flex;flex-direction:column;align-items:center;justify-content:center}.small b{font-size:27px;line-height:1.1}.kid .small span{font-size:13.5px;line-height:1.2;color:inherit;max-width:94px}
 @media(max-width:760px){.small b{font-size:24px}.kid .small span{font-size:12.5px;max-width:88px}}
+@media(max-width:920px){.lvtable .two td b{display:block}}
