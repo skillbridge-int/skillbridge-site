@@ -9,7 +9,7 @@
     intro: 'كل مستوى رئيسي يتفرع إلى مستويات فرعية، مدة كل منها 5 أسابيع. اضغط أي دائرة لتعرف محتواها وسعرها. أما نقطة بدايتك فيحددها المعلّم.',
     check: 'اطلب تحديد مستواك مجانًا', checkP: 'عبر واتساب. يخبرك المعلّم بالمستوى الفرعي الذي تبدأ منه.', browse: 'تصفّح المستويات',
     shut: 'غير مفتوح الآن', noneHere: 'لا توجد دورة في هذا المستوى الآن. أخبرنا بهدفك وسنرد عليك عبر واتساب.', all: 'رجوع إلى كل المستويات', more: 'كل تفاصيل المستوى',
-    soon: 'يفتح قريبًا. سجّل اهتمامك وسنخبرك بموعد أول مجموعة.', soonS: 'يفتح قريبًا', soonC: 'تفتح قريبًا', life: 'في حياتك اليومية:', work: 'في العمل:', interest: 'سجّل اهتمامك', draft: '[نص أولي: محتوى الإيطالية ورسومها بانتظار الاعتماد]',
+    soon: 'يفتح قريبًا. سجّل اهتمامك وسنخبرك بموعد أول مجموعة.', soonS: 'يفتح قريبًا', soonC: 'تفتح قريبًا', life: 'في حياتك اليومية:', work: 'في العمل:', interest: 'سجّل اهتمامك', draft: '[نص أولي: محتوى المستويات الفرعية للإيطالية بانتظار الاعتماد]',
     otherH: 'دورات أخرى', above: 'تحتاج مستوى C1 أو C2؟', aboveP: 'لا توجد دورة مفتوحة في هذين المستويين الآن. أخبرنا بهدفك.', tell: 'راسلنا',
     who: 'المتعلّم', tongue: 'اللغة', fmt: 'طريقة الدراسة', any: 'الكل', adult: 'كبار', child: 'أطفال', en: 'الإنجليزية', it: 'الإيطالية', group: 'مجموعة', one: 'فردي',
     ask: 'الرسوم عند الطلب', f1p: 'مستوى فرعي واحد: حصة مباشرة مدتها ساعتان مع استراحة قصيرة، 4 أيام في الأسبوع، ضمن مجموعة من طالبين إلى 5 طلاب، مع ساعتي تدريب في الأسبوع يحددهما معلّمك ويراجعهما. يمكنك الدفع على دفعتين.', f1s: 'خمسة أسابيع، في كل أسبوع 4 حصص، مدة كل حصة ساعتان',
@@ -32,7 +32,7 @@
     intro: 'Each main level branches into sub-levels of 5 weeks. Press any circle to see what it teaches and what it costs. A teacher sets your own starting point.',
     check: 'Ask for your free level check', checkP: 'On WhatsApp. A teacher tells you the sub-level where you start.', browse: 'Browse the levels',
     shut: 'Not open yet', noneHere: 'No course is open at this level now. Tell us your goal and we will answer on WhatsApp.', all: 'Back to all levels', more: 'Full details of this level',
-    soon: 'Opening soon. Register your interest and we will tell you when the first group starts.', soonS: 'Opening soon', soonC: 'Opening soon', life: 'In daily life:', work: 'At work:', interest: 'Register your interest', draft: '[Draft: the Italian outcomes and fees are waiting for approval]',
+    soon: 'Opening soon. Register your interest and we will tell you when the first group starts.', soonS: 'Opening soon', soonC: 'Opening soon', life: 'In daily life:', work: 'At work:', interest: 'Register your interest', draft: '[Draft: the Italian outcomes are waiting for approval]',
     otherH: 'Other courses', above: 'Need C1 or C2?', aboveP: 'No course is open at these levels now. Tell us your goal.', tell: 'Message us',
     who: 'Learner', tongue: 'Language', fmt: 'Format', any: 'All', adult: 'Adults', child: 'Children', en: 'English', it: 'Italian', group: 'Group', one: 'One to one',
     ask: 'Fee on request', f1p: 'One sub-level: a live two-hour class with a short break, 4 days a week, in a group of 2 to 5 students, plus 2 hours of practice a week that your teacher sets and checks. You can pay in two payments.', f1s: 'Five weeks, 4 classes a week, 2 hours each',
@@ -167,7 +167,7 @@
       var color = function (c) { return c.audience === 'child' ? ['#dbe8f6', '#0f2447'] : ['#2c6db4', '#ffffff']; };
       root.appendChild(el('section', { class: 'map deep', id: 'prices' }, el('div', { class: 'wrap' },
         el('div', { class: 'maphead' }, el('div', null, el('h2', { text: L.map }), el('p', { text: priceLine(D, lg) })), more.length ? el('div', { class: 'filters' }, filter('who', [['adult', TX.adult], ['child', TX.child]]), filter('fmt', [['group', TX.group], ['one', TX.one]])) : null),
-        bridge(D, false, lg), more.length ? [el('h3', { text: TX.otherH }), el('div', { class: 'others' }, more.map(function (c) { var k = color(c); return (c._node = span(D, c, k[0], k[1])); }))] : null, inLang(D, lg).some(draft) ? draft(inLang(D, lg)[0]) : null,
+        bridge(D, false, lg), more.length ? [el('h3', { text: TX.otherH }), el('div', { class: 'others' }, more.map(function (c) { var k = color(c); return (c._node = span(D, c, k[0], k[1])); }))] : null, 
         el('div', { class: 'need' }, el('b', { text: TX.above }), el('span', { text: TX.aboveP }), wa(L.above, 'cbtn out', TX.tell)))));
       root.appendChild(el('section', null, el('div', { class: 'wrap weeks' }, el('div', null, el('h2', { text: L.f1 }), el('p', { text: TX.f1p })), el('div', null, svg('0 0 510 120', { class: 'strokes', role: 'img', 'aria-label': TX.f1s }, path(FIVE)), el('p', { text: TX.f1s })))));
       function step(a, b, p) { a.className = ''; a.textContent = ''; a.appendChild(el('b', { text: b })); a.appendChild(typeof p === 'string' ? el('span', { text: p }) : p); return el('li', null, a); }
