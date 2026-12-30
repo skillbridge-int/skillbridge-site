@@ -29,6 +29,12 @@
 .chero>:first-child{flex:1.6 1 330px}.chero>:last-child{flex:1 1 300px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
 .chero h1{font-size:clamp(2.3rem,4.6vw,3.5rem);line-height:1.18;font-weight:700;text-wrap:balance}.chero h1+p{margin-top:14px;font-size:1.14rem;max-width:56ch}
 
+/* language, and the two kinds of Italian course */
+.langs{display:inline-flex;margin-top:34px;border:2px solid #fff;border-radius:11px;overflow:hidden}.langs button{min-height:52px;min-width:132px;padding:6px 26px;border:0;background:transparent;color:#fff;font:inherit;font-size:1.2rem;font-weight:700;cursor:pointer}.langs button[aria-pressed=true]{background:#fff;color:#0f2447}.langs button:not([aria-pressed=true]):hover{background:rgba(255,255,255,.12)}
+.opts{display:grid;gap:8px;width:100%}.opts a{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px;padding:10px 14px;background:#fff;border:2px solid #9db4d0;text-decoration:none}.opts a:hover{border-color:#12284a}.opts b{font-size:1.08rem}.opts span{flex:1 1 150px}.opts strong{flex-basis:100%;font-size:1.15rem}.opts em{font-style:normal;font-weight:600;color:#8a4b00}
+.pickopt{margin-bottom:18px}.pickopt a{background:transparent}.pickopt a[aria-current]{background:#fff;border-color:#12284a;box-shadow:inset 6px 0 0 #e8a13a}[dir=rtl] .pickopt a[aria-current]{box-shadow:inset -6px 0 0 #e8a13a}
+.span .two{display:flex;flex-wrap:wrap;gap:0 10px}.span .two b{font-weight:700}.itlink{margin:22px 0 0!important}
+
 /* level tree */
 .tree{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:dense;gap:38px 26px;padding:46px 0 72px;direction:ltr}
 .lv{display:flex;flex-direction:column;align-items:center}
@@ -70,7 +76,7 @@
 .rung{display:contents}.rung>.dot{display:none}
 
 /* length of a course, drawn by hand */
-.weeks{display:flex;flex-wrap:wrap;gap:56px 80px;align-items:flex-start;padding:70px 0 62px}.weeks>div{flex:1.5 1 320px;min-width:0}.weeks>div+div{flex:1 1 300px;margin-top:62px}
+.weeks{display:flex;flex-wrap:wrap;gap:56px 80px;align-items:flex-start;padding:70px 0 62px}.weeks>div{flex:1.5 1 320px;min-width:0}.weeks>div+div{flex:1 1 300px;align-self:center}
 .weeks h2{font-size:clamp(2.4rem,5vw,4.1rem);line-height:1.14}.weeks div+div h2{font-size:2.6rem}.weeks h2+p{margin:16px 0 26px;font-size:1.18rem;max-width:48ch}
 .strokes{display:block;width:100%;max-width:540px;height:auto;overflow:visible;fill:none;stroke:#e8a13a;stroke-width:7;stroke-linecap:round}.strokes.w{stroke:#fff;max-width:380px}.strokes+p{margin-top:14px}
 .start{padding:52px 0}.start .wrap{display:flex;flex-wrap:wrap;gap:26px 64px;align-items:center}.start h2{flex:1 1 280px;font-size:2rem}.start ul{flex:1.6 1 340px;margin:0;padding:0;list-style:none}
@@ -112,7 +118,7 @@ aside .cbtn{display:flex;margin-top:10px}
   .bridge.short{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.bridge.short .rung{display:block}.bridge.short .dot{display:none}.bridge.short .span{grid-row:auto}
   .others{grid-template-columns:repeat(2,minmax(0,1fr))}.need .cbtn{margin-top:4px}
   .weeks{padding:52px 0 46px;gap:44px}.weeks>div+div{margin-top:0}
-  .lvtable th,.lvtable td{padding:10px 4px;font-size:.88rem}.rgroup>strong{flex-basis:100%;padding-top:0}
+  .lvtable th,.lvtable td{padding:10px 4px;font-size:.88rem}.lvtable .two tr>:nth-child(3),.lvtable .two tr>:nth-child(5){display:none}.lvtable .two td:last-child b,.lvtable .two td b{display:block}.rgroup>strong{flex-basis:100%;padding-top:0}
 }
 @media(min-width:761px) and (max-width:900px){.span strong{font-size:19px}.span>span{font-size:14px;padding-inline:9px}.others{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
